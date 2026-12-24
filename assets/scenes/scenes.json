@@ -1,0 +1,13 @@
+{
+  "scenes": [
+    "village_day",
+    "control_room",
+    "dashboard_screen",
+    "doorstep",
+    "hills_no_signal",
+    "market",
+    "supervisor_office",
+    "supply_store",
+    "village_night"
+  ]
+}

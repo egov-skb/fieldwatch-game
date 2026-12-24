@@ -1,0 +1,10 @@
+{
+  "dart.flutterSdkPath": null,
+  "dart.getFlutterSdkCommand": {
+    "executable": "just",
+    "args": [
+      "sdk",
+      "path"
+    ]
+  }
+}

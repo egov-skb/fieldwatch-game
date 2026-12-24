@@ -1,0 +1,7 @@
+{
+  "formatVersion": 2,
+  "kind": "screen",
+  "bloom": {"amount": 0.5, "threshold": 0.8, "radius": 16},
+  "grade": {"contrast": 1.04},
+  "vignette": {"amount": 0.35, "softness": 0.6}
+}

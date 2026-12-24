@@ -1,0 +1,1875 @@
+{
+ "size": [
+  380,
+  780
+ ],
+ "screen": [
+  9,
+  9,
+  362,
+  762
+ ],
+ "image_scale": 2,
+ "note": "Coordinates use the units of size; images are image_scale times larger. All people are fictional.",
+ "play_order": [
+  "new_home",
+  "known_home",
+  "hills_home",
+  "sync_fail",
+  "sync_ok"
+ ],
+ "chapters": {
+  "new_home": {
+   "title": "A new family",
+   "scene": "doorstep",
+   "group": "The day",
+   "covers": "registration_flows: HOUSEHOLD, ADD_MEMBER, DELIVERY, UNABLETODELIVER; offline",
+   "start": "new_home"
+  },
+  "known_home": {
+   "title": "A family we know",
+   "scene": "village_day",
+   "group": "The day",
+   "covers": "registration_flows: searchBeneficiary, householdOverview, DELIVERY; offline",
+   "start": "known_home"
+  },
+  "hills_home": {
+   "title": "No network",
+   "scene": "hills_no_signal",
+   "group": "The day",
+   "covers": "Same flow, offline; low GPS accuracy path",
+   "start": "hills_home"
+  },
+  "sync_fail": {
+   "title": "Sync with no network",
+   "scene": "hills_no_signal",
+   "group": "The day",
+   "covers": "home.dart: sync failed dialog",
+   "start": "sync_fail_home"
+  },
+  "sync_ok": {
+   "title": "The evening sync",
+   "scene": "supply_store",
+   "group": "The day",
+   "covers": "home.dart: sync dialog",
+   "start": "sync_ok_home"
+  }
+ },
+ "steps": {
+  "new_home": {
+   "image": "new_home.png",
+   "hint": "Open Beneficiaries.",
+   "taps": [
+    {
+     "area": "beneficiaries",
+     "to": "new_area",
+     "x": 21,
+     "y": 330,
+     "w": 105,
+     "h": 128
+    }
+   ]
+  },
+  "new_area": {
+   "image": "new_area.png",
+   "hint": "Confirm where you are.",
+   "taps": [
+    {
+     "area": "ward",
+     "to": "new_search",
+     "x": 25,
+     "y": 205,
+     "w": 330,
+     "h": 74
+    }
+   ]
+  },
+  "new_search": {
+   "image": "new_search.png",
+   "hint": "Search for the family.",
+   "taps": [
+    {
+     "area": "type",
+     "to": "new_nomatch",
+     "x": 25,
+     "y": 323,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "new_nomatch": {
+   "image": "new_nomatch.png",
+   "hint": "Not found. Register them.",
+   "taps": [
+    {
+     "area": "register",
+     "to": "new_loc0",
+     "x": 25,
+     "y": 703,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "new_loc0": {
+   "image": "new_loc0.png",
+   "hint": "Capture the location.",
+   "taps": [
+    {
+     "area": "gps",
+     "to": "new_loc0_seek",
+     "x": 42,
+     "y": 345,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "new_loc0_seek": {
+   "image": "new_loc0_seek.png",
+   "hint": "Finding satellites...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "new_loc0_fair",
+     "x": 45,
+     "y": 335,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 900
+  },
+  "new_loc0_fair": {
+   "image": "new_loc0_fair.png",
+   "hint": "Keep still...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "new_loc0_fix",
+     "x": 45,
+     "y": 308,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 900
+  },
+  "new_loc0_fix": {
+   "image": "new_loc0_fix.png",
+   "hint": "Good accuracy. It saves by itself.",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "new_loc1",
+     "x": 45,
+     "y": 335,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 700
+  },
+  "new_loc1": {
+   "image": "new_loc1.png",
+   "hint": "Good accuracy. Next.",
+   "taps": [
+    {
+     "area": "submit",
+     "to": "new_house",
+     "x": 25,
+     "y": 703,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "new_house": {
+   "image": "new_house.png",
+   "hint": "The date is filled in.",
+   "taps": [
+    {
+     "area": "submit",
+     "to": "new_head0",
+     "x": 25,
+     "y": 703,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "new_head0": {
+   "image": "new_head0.png",
+   "hint": "Enter the first name.",
+   "taps": [
+    {
+     "area": "name",
+     "to": "new_head1",
+     "x": 42,
+     "y": 264,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "new_head1": {
+   "image": "new_head1.png",
+   "hint": "Enter the family name.",
+   "taps": [
+    {
+     "area": "fam",
+     "to": "new_head2",
+     "x": 42,
+     "y": 345,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "new_head2": {
+   "image": "new_head2.png",
+   "hint": "Mark the head of the household.",
+   "taps": [
+    {
+     "area": "headchk",
+     "to": "new_head3",
+     "x": 42,
+     "y": 427,
+     "w": 296,
+     "h": 24
+    }
+   ]
+  },
+  "new_head3": {
+   "image": "new_head3.png",
+   "hint": "Assign an ID.",
+   "taps": [
+    {
+     "area": "id",
+     "to": "new_head4",
+     "x": 42,
+     "y": 467,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "new_head4": {
+   "image": "new_head4.png",
+   "hint": "Set the date of birth.",
+   "taps": [
+    {
+     "area": "dob",
+     "to": "new_head5",
+     "x": 42,
+     "y": 549,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "new_head5": {
+   "image": "new_head5.png",
+   "hint": "Choose the gender.",
+   "taps": [
+    {
+     "area": "gender",
+     "to": "new_head6",
+     "x": 42,
+     "y": 531,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "new_head6": {
+   "image": "new_head6.png",
+   "hint": "Save the household.",
+   "taps": [
+    {
+     "area": "submit",
+     "to": "new_saved",
+     "record": {
+      "type": "household",
+      "household": "mira",
+      "gps_accuracy_m": 4,
+      "area": "Ward 1 north",
+      "saved_offline": true
+     },
+     "x": 25,
+     "y": 703,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "new_saved": {
+   "image": "new_saved.png",
+   "hint": "Registered. View the household.",
+   "taps": [
+    {
+     "area": "view",
+     "to": "new_over",
+     "x": 42,
+     "y": 539,
+     "w": 296,
+     "h": 40
+    }
+   ]
+  },
+  "new_over": {
+   "image": "new_over.png",
+   "hint": "Now add the child.",
+   "taps": [
+    {
+     "area": "add",
+     "to": "new_kid0",
+     "x": 42,
+     "y": 535,
+     "w": 296,
+     "h": 40
+    }
+   ]
+  },
+  "new_kid0": {
+   "image": "new_kid0.png",
+   "hint": "Enter the first name.",
+   "taps": [
+    {
+     "area": "name",
+     "to": "new_kid1",
+     "x": 42,
+     "y": 264,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "new_kid1": {
+   "image": "new_kid1.png",
+   "hint": "Enter the family name.",
+   "taps": [
+    {
+     "area": "fam",
+     "to": "new_kid2",
+     "x": 42,
+     "y": 345,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "new_kid2": {
+   "image": "new_kid2.png",
+   "hint": "Assign an ID.",
+   "taps": [
+    {
+     "area": "id",
+     "to": "new_kid3",
+     "x": 42,
+     "y": 467,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "new_kid3": {
+   "image": "new_kid3.png",
+   "hint": "Set the date of birth.",
+   "taps": [
+    {
+     "area": "dob",
+     "to": "new_kid4",
+     "x": 42,
+     "y": 549,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "new_kid4": {
+   "image": "new_kid4.png",
+   "hint": "Choose the gender.",
+   "taps": [
+    {
+     "area": "gender",
+     "to": "new_kid5",
+     "x": 42,
+     "y": 531,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "new_kid5": {
+   "image": "new_kid5.png",
+   "hint": "Save the member.",
+   "taps": [
+    {
+     "area": "submit",
+     "to": "new_todo",
+     "record": {
+      "type": "member",
+      "household": "mira",
+      "area": "Ward 1 north",
+      "saved_offline": true
+     },
+     "x": 25,
+     "y": 703,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "new_todo": {
+   "image": "new_todo.png",
+   "hint": "The child is not visited yet. Tap Action.",
+   "taps": [
+    {
+     "area": "action",
+     "to": "new_popup",
+     "x": 55,
+     "y": 646,
+     "w": 270,
+     "h": 40
+    }
+   ]
+  },
+  "new_popup": {
+   "image": "new_popup.png",
+   "hint": "Is the child at home?",
+   "taps": [
+    {
+     "area": "deliver",
+     "to": "new_details",
+     "x": 45,
+     "y": 337,
+     "w": 290,
+     "h": 40
+    },
+    {
+     "area": "unable",
+     "to": "new_no0",
+     "x": 45,
+     "y": 449,
+     "w": 290,
+     "h": 40
+    }
+   ],
+   "choice": true
+  },
+  "new_details": {
+   "image": "new_details.png",
+   "hint": "Check who this is for.",
+   "taps": [
+    {
+     "area": "record",
+     "to": "new_give0",
+     "x": 25,
+     "y": 703,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "new_give0": {
+   "image": "new_give0.png",
+   "hint": "Choose what you gave.",
+   "taps": [
+    {
+     "area": "res",
+     "to": "new_give1",
+     "x": 42,
+     "y": 345,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "new_give1": {
+   "image": "new_give1.png",
+   "hint": "Set the quantity.",
+   "taps": [
+    {
+     "area": "qty",
+     "to": "new_give2",
+     "x": 297,
+     "y": 454,
+     "w": 40,
+     "h": 38
+    }
+   ]
+  },
+  "new_give2": {
+   "image": "new_give2.png",
+   "hint": "Capture the location.",
+   "taps": [
+    {
+     "area": "gps",
+     "to": "new_give2_seek",
+     "x": 42,
+     "y": 591,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "new_give2_seek": {
+   "image": "new_give2_seek.png",
+   "hint": "Finding satellites...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "new_give2_fair",
+     "x": 45,
+     "y": 335,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 900
+  },
+  "new_give2_fair": {
+   "image": "new_give2_fair.png",
+   "hint": "Keep still...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "new_give2_fix",
+     "x": 45,
+     "y": 308,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 900
+  },
+  "new_give2_fix": {
+   "image": "new_give2_fix.png",
+   "hint": "Good accuracy. It saves by itself.",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "new_give3",
+     "x": 45,
+     "y": 335,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 700
+  },
+  "new_give3": {
+   "image": "new_give3.png",
+   "hint": "Submit the delivery.",
+   "taps": [
+    {
+     "area": "submit",
+     "to": "new_success",
+     "record": {
+      "type": "delivery",
+      "status": "delivered",
+      "household": "mira",
+      "area": "Ward 1 north",
+      "quantity": 1,
+      "gps_accuracy_m": 4,
+      "saved_offline": true
+     },
+     "x": 25,
+     "y": 703,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "new_success": {
+   "image": "new_success.png",
+   "hint": "Recorded! View the household.",
+   "taps": [
+    {
+     "area": "view",
+     "to": "new_done",
+     "x": 42,
+     "y": 539,
+     "w": 296,
+     "h": 40
+    }
+   ]
+  },
+  "new_done": {
+   "image": "new_done.png",
+   "hint": "Go back.",
+   "taps": [
+    {
+     "area": "back",
+     "to": "new_done_back",
+     "x": 21,
+     "y": 115,
+     "w": 55,
+     "h": 22
+    }
+   ]
+  },
+  "new_done_back": {
+   "image": "new_search.png",
+   "hint": "Back to the home screen.",
+   "taps": [
+    {
+     "area": "back",
+     "to": "new_end",
+     "x": 21,
+     "y": 115,
+     "w": 55,
+     "h": 22
+    }
+   ]
+  },
+  "new_no0": {
+   "image": "new_no0.png",
+   "hint": "Capture the location.",
+   "taps": [
+    {
+     "area": "gps",
+     "to": "new_no0_seek",
+     "x": 42,
+     "y": 264,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "new_no0_seek": {
+   "image": "new_no0_seek.png",
+   "hint": "Finding satellites...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "new_no0_fair",
+     "x": 45,
+     "y": 335,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 900
+  },
+  "new_no0_fair": {
+   "image": "new_no0_fair.png",
+   "hint": "Keep still...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "new_no0_fix",
+     "x": 45,
+     "y": 308,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 900
+  },
+  "new_no0_fix": {
+   "image": "new_no0_fix.png",
+   "hint": "Good accuracy. It saves by itself.",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "new_no1",
+     "x": 45,
+     "y": 335,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 700
+  },
+  "new_no1": {
+   "image": "new_no1.png",
+   "hint": "Nobody is home. Record where they are.",
+   "taps": [
+    {
+     "area": "reason",
+     "to": "new_no2",
+     "x": 42,
+     "y": 409,
+     "w": 296,
+     "h": 24
+    }
+   ]
+  },
+  "new_no2": {
+   "image": "new_no2.png",
+   "hint": "Add the detail.",
+   "taps": [
+    {
+     "area": "why",
+     "to": "new_no3",
+     "x": 42,
+     "y": 449,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "new_no3": {
+   "image": "new_no3.png",
+   "hint": "Submit the reason.",
+   "taps": [
+    {
+     "area": "submit",
+     "to": "new_unable_ok",
+     "record": {
+      "type": "delivery",
+      "status": "not_delivered",
+      "household": "mira",
+      "area": "Ward 1 north",
+      "quantity": 0,
+      "gps_accuracy_m": 4,
+      "saved_offline": true,
+      "reason": "not at home"
+     },
+     "x": 25,
+     "y": 703,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "new_unable_ok": {
+   "image": "new_success.png",
+   "hint": "Recorded. View the household.",
+   "taps": [
+    {
+     "area": "view",
+     "to": "new_notdone",
+     "x": 42,
+     "y": 539,
+     "w": 296,
+     "h": 40
+    }
+   ]
+  },
+  "new_notdone": {
+   "image": "new_notdone.png",
+   "hint": "Go back.",
+   "taps": [
+    {
+     "area": "back",
+     "to": "new_notdone_back",
+     "x": 21,
+     "y": 115,
+     "w": 55,
+     "h": 22
+    }
+   ]
+  },
+  "new_notdone_back": {
+   "image": "new_search.png",
+   "hint": "Back to the home screen.",
+   "taps": [
+    {
+     "area": "back",
+     "to": "new_end",
+     "x": 21,
+     "y": 115,
+     "w": 55,
+     "h": 22
+    }
+   ]
+  },
+  "new_end": {
+   "image": "new_end.png",
+   "hint": "One home done.",
+   "taps": [],
+   "end": true
+  },
+  "known_home": {
+   "image": "known_home.png",
+   "hint": "Nobody is home. What do you open?",
+   "taps": [
+    {
+     "area": "beneficiaries",
+     "to": "known_area",
+     "x": 21,
+     "y": 330,
+     "w": 105,
+     "h": 128
+    },
+    {
+     "area": "closed",
+     "to": "closed_c0",
+     "x": 138,
+     "y": 330,
+     "w": 105,
+     "h": 128
+    }
+   ],
+   "choice": true
+  },
+  "known_area": {
+   "image": "known_area.png",
+   "hint": "Confirm where you are.",
+   "taps": [
+    {
+     "area": "ward",
+     "to": "known_search",
+     "x": 25,
+     "y": 205,
+     "w": 330,
+     "h": 74
+    }
+   ]
+  },
+  "known_search": {
+   "image": "known_search.png",
+   "hint": "Search for the family.",
+   "taps": [
+    {
+     "area": "type",
+     "to": "known_found",
+     "x": 25,
+     "y": 323,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "known_found": {
+   "image": "known_found.png",
+   "hint": "Already registered. Open it.",
+   "taps": [
+    {
+     "area": "open",
+     "to": "known_todo",
+     "x": 275,
+     "y": 441,
+     "w": 63,
+     "h": 32
+    }
+   ]
+  },
+  "known_todo": {
+   "image": "known_todo.png",
+   "hint": "The child is not visited yet. Tap Action.",
+   "taps": [
+    {
+     "area": "action",
+     "to": "known_popup",
+     "x": 55,
+     "y": 646,
+     "w": 270,
+     "h": 40
+    }
+   ]
+  },
+  "known_popup": {
+   "image": "known_popup.png",
+   "hint": "Is the child at home?",
+   "taps": [
+    {
+     "area": "deliver",
+     "to": "known_details",
+     "x": 45,
+     "y": 337,
+     "w": 290,
+     "h": 40
+    },
+    {
+     "area": "unable",
+     "to": "known_no0",
+     "x": 45,
+     "y": 449,
+     "w": 290,
+     "h": 40
+    }
+   ],
+   "choice": true
+  },
+  "known_details": {
+   "image": "known_details.png",
+   "hint": "Check who this is for.",
+   "taps": [
+    {
+     "area": "record",
+     "to": "known_give0",
+     "x": 25,
+     "y": 703,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "known_give0": {
+   "image": "known_give0.png",
+   "hint": "Choose what you gave.",
+   "taps": [
+    {
+     "area": "res",
+     "to": "known_give1",
+     "x": 42,
+     "y": 345,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "known_give1": {
+   "image": "known_give1.png",
+   "hint": "Set the quantity.",
+   "taps": [
+    {
+     "area": "qty",
+     "to": "known_give2",
+     "x": 297,
+     "y": 454,
+     "w": 40,
+     "h": 38
+    }
+   ]
+  },
+  "known_give2": {
+   "image": "known_give2.png",
+   "hint": "Capture the location.",
+   "taps": [
+    {
+     "area": "gps",
+     "to": "known_give2_seek",
+     "x": 42,
+     "y": 591,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "known_give2_seek": {
+   "image": "known_give2_seek.png",
+   "hint": "Finding satellites...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "known_give2_fair",
+     "x": 45,
+     "y": 335,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 900
+  },
+  "known_give2_fair": {
+   "image": "known_give2_fair.png",
+   "hint": "Keep still...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "known_give2_fix",
+     "x": 45,
+     "y": 308,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 900
+  },
+  "known_give2_fix": {
+   "image": "known_give2_fix.png",
+   "hint": "Good accuracy. It saves by itself.",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "known_give3",
+     "x": 45,
+     "y": 335,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 700
+  },
+  "known_give3": {
+   "image": "known_give3.png",
+   "hint": "Submit the delivery.",
+   "taps": [
+    {
+     "area": "submit",
+     "to": "known_success",
+     "record": {
+      "type": "delivery",
+      "status": "delivered",
+      "household": "kofi",
+      "area": "Ward 1 north",
+      "quantity": 1,
+      "gps_accuracy_m": 5,
+      "saved_offline": true
+     },
+     "x": 25,
+     "y": 703,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "known_success": {
+   "image": "known_success.png",
+   "hint": "Recorded! View the household.",
+   "taps": [
+    {
+     "area": "view",
+     "to": "known_done",
+     "x": 42,
+     "y": 539,
+     "w": 296,
+     "h": 40
+    }
+   ]
+  },
+  "known_done": {
+   "image": "known_done.png",
+   "hint": "Go back.",
+   "taps": [
+    {
+     "area": "back",
+     "to": "known_done_back",
+     "x": 21,
+     "y": 115,
+     "w": 55,
+     "h": 22
+    }
+   ]
+  },
+  "known_done_back": {
+   "image": "known_search.png",
+   "hint": "Back to the home screen.",
+   "taps": [
+    {
+     "area": "back",
+     "to": "known_end",
+     "x": 21,
+     "y": 115,
+     "w": 55,
+     "h": 22
+    }
+   ]
+  },
+  "known_no0": {
+   "image": "known_no0.png",
+   "hint": "Capture the location.",
+   "taps": [
+    {
+     "area": "gps",
+     "to": "known_no0_seek",
+     "x": 42,
+     "y": 264,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "known_no0_seek": {
+   "image": "known_no0_seek.png",
+   "hint": "Finding satellites...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "known_no0_fair",
+     "x": 45,
+     "y": 335,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 900
+  },
+  "known_no0_fair": {
+   "image": "known_no0_fair.png",
+   "hint": "Keep still...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "known_no0_fix",
+     "x": 45,
+     "y": 308,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 900
+  },
+  "known_no0_fix": {
+   "image": "known_no0_fix.png",
+   "hint": "Good accuracy. It saves by itself.",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "known_no1",
+     "x": 45,
+     "y": 335,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 700
+  },
+  "known_no1": {
+   "image": "known_no1.png",
+   "hint": "Nobody is home. Record where they are.",
+   "taps": [
+    {
+     "area": "reason",
+     "to": "known_no2",
+     "x": 42,
+     "y": 409,
+     "w": 296,
+     "h": 24
+    }
+   ]
+  },
+  "known_no2": {
+   "image": "known_no2.png",
+   "hint": "Add the detail.",
+   "taps": [
+    {
+     "area": "why",
+     "to": "known_no3",
+     "x": 42,
+     "y": 449,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "known_no3": {
+   "image": "known_no3.png",
+   "hint": "Submit the reason.",
+   "taps": [
+    {
+     "area": "submit",
+     "to": "known_unable_ok",
+     "record": {
+      "type": "delivery",
+      "status": "not_delivered",
+      "household": "kofi",
+      "area": "Ward 1 north",
+      "quantity": 0,
+      "gps_accuracy_m": 5,
+      "saved_offline": true,
+      "reason": "not at home"
+     },
+     "x": 25,
+     "y": 703,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "known_unable_ok": {
+   "image": "known_success.png",
+   "hint": "Recorded. View the household.",
+   "taps": [
+    {
+     "area": "view",
+     "to": "known_notdone",
+     "x": 42,
+     "y": 539,
+     "w": 296,
+     "h": 40
+    }
+   ]
+  },
+  "known_notdone": {
+   "image": "known_notdone.png",
+   "hint": "Go back.",
+   "taps": [
+    {
+     "area": "back",
+     "to": "known_notdone_back",
+     "x": 21,
+     "y": 115,
+     "w": 55,
+     "h": 22
+    }
+   ]
+  },
+  "known_notdone_back": {
+   "image": "known_search.png",
+   "hint": "Back to the home screen.",
+   "taps": [
+    {
+     "area": "back",
+     "to": "known_end",
+     "x": 21,
+     "y": 115,
+     "w": 55,
+     "h": 22
+    }
+   ]
+  },
+  "known_end": {
+   "image": "known_end.png",
+   "hint": "Next, the hills.",
+   "taps": [],
+   "end": true
+  },
+  "closed_c0": {
+   "image": "closed_c0.png",
+   "hint": "Capture the location.",
+   "taps": [
+    {
+     "area": "gps",
+     "to": "closed_c0_seek",
+     "x": 42,
+     "y": 345,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "closed_c0_seek": {
+   "image": "closed_c0_seek.png",
+   "hint": "Finding satellites...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "closed_c0_fair",
+     "x": 45,
+     "y": 335,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 900
+  },
+  "closed_c0_fair": {
+   "image": "closed_c0_fair.png",
+   "hint": "Keep still...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "closed_c0_fix",
+     "x": 45,
+     "y": 308,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 900
+  },
+  "closed_c0_fix": {
+   "image": "closed_c0_fix.png",
+   "hint": "Good accuracy. It saves by itself.",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "closed_c1",
+     "x": 45,
+     "y": 335,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 700
+  },
+  "closed_c1": {
+   "image": "closed_c1.png",
+   "hint": "Enter: name of household head.",
+   "taps": [
+    {
+     "area": "head",
+     "to": "closed_c2",
+     "x": 42,
+     "y": 427,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "closed_c2": {
+   "image": "closed_c2.png",
+   "hint": "Choose: why was the child not reached?",
+   "taps": [
+    {
+     "area": "why",
+     "to": "closed_c3",
+     "x": 42,
+     "y": 509,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "closed_c3": {
+   "image": "closed_c3.png",
+   "hint": "Choose: where was the child?",
+   "taps": [
+    {
+     "area": "where",
+     "to": "closed_c4",
+     "x": 42,
+     "y": 591,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "closed_c4": {
+   "image": "closed_c4.png",
+   "hint": "Save the closed household.",
+   "taps": [
+    {
+     "area": "submit",
+     "to": "closed_ok",
+     "record": {
+      "type": "closed_household",
+      "status": "closed",
+      "household": "kofi",
+      "quantity": 0,
+      "gps_accuracy_m": 4,
+      "area": "Ward 1 north",
+      "saved_offline": true
+     },
+     "x": 25,
+     "y": 703,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "closed_ok": {
+   "image": "closed_ok.png",
+   "hint": "Recorded. Come back later.",
+   "taps": [
+    {
+     "area": "goback",
+     "to": "known_end",
+     "x": 42,
+     "y": 395,
+     "w": 296,
+     "h": 40
+    }
+   ]
+  },
+  "hills_home": {
+   "image": "hills_home.png",
+   "hint": "Open Beneficiaries.",
+   "taps": [
+    {
+     "area": "beneficiaries",
+     "to": "hills_area",
+     "x": 21,
+     "y": 330,
+     "w": 105,
+     "h": 128
+    }
+   ]
+  },
+  "hills_area": {
+   "image": "hills_area.png",
+   "hint": "Confirm where you are.",
+   "taps": [
+    {
+     "area": "ward",
+     "to": "hills_search",
+     "x": 25,
+     "y": 205,
+     "w": 330,
+     "h": 74
+    }
+   ]
+  },
+  "hills_search": {
+   "image": "hills_search.png",
+   "hint": "Search for the family.",
+   "taps": [
+    {
+     "area": "type",
+     "to": "hills_found",
+     "x": 25,
+     "y": 323,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "hills_found": {
+   "image": "hills_found.png",
+   "hint": "Already registered. Open it.",
+   "taps": [
+    {
+     "area": "open",
+     "to": "hills_todo",
+     "x": 275,
+     "y": 441,
+     "w": 63,
+     "h": 32
+    }
+   ]
+  },
+  "hills_todo": {
+   "image": "hills_todo.png",
+   "hint": "The child is not visited yet. Tap Action.",
+   "taps": [
+    {
+     "area": "action",
+     "to": "hills_popup",
+     "x": 55,
+     "y": 646,
+     "w": 270,
+     "h": 40
+    }
+   ]
+  },
+  "hills_popup": {
+   "image": "hills_popup.png",
+   "hint": "Is the child at home?",
+   "taps": [
+    {
+     "area": "deliver",
+     "to": "hills_details",
+     "x": 45,
+     "y": 337,
+     "w": 290,
+     "h": 40
+    },
+    {
+     "area": "unable",
+     "to": "hills_no0",
+     "x": 45,
+     "y": 449,
+     "w": 290,
+     "h": 40
+    }
+   ],
+   "choice": true
+  },
+  "hills_details": {
+   "image": "hills_details.png",
+   "hint": "Check who this is for.",
+   "taps": [
+    {
+     "area": "record",
+     "to": "hills_give0",
+     "x": 25,
+     "y": 703,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "hills_give0": {
+   "image": "hills_give0.png",
+   "hint": "Choose what you gave.",
+   "taps": [
+    {
+     "area": "res",
+     "to": "hills_give1",
+     "x": 42,
+     "y": 345,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "hills_give1": {
+   "image": "hills_give1.png",
+   "hint": "Set the quantity.",
+   "taps": [
+    {
+     "area": "qty",
+     "to": "hills_give2",
+     "x": 297,
+     "y": 454,
+     "w": 40,
+     "h": 38
+    }
+   ]
+  },
+  "hills_give2": {
+   "image": "hills_give2.png",
+   "hint": "Capture the location.",
+   "taps": [
+    {
+     "area": "gps",
+     "to": "hills_give2_seek",
+     "x": 42,
+     "y": 591,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "hills_give2_seek": {
+   "image": "hills_give2_seek.png",
+   "hint": "Finding satellites...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "hills_give2_low",
+     "x": 45,
+     "y": 335,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 900
+  },
+  "hills_give2_low": {
+   "image": "hills_give2_low.png",
+   "hint": "Weak signal here. Give it time...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "hills_give2_fix",
+     "x": 45,
+     "y": 290,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 1200
+  },
+  "hills_give2_fix": {
+   "image": "hills_give2_fix.png",
+   "hint": "This is the best we can get. Save it.",
+   "taps": [
+    {
+     "area": "save",
+     "to": "hills_give3",
+     "x": 45,
+     "y": 570,
+     "w": 290,
+     "h": 40
+    }
+   ]
+  },
+  "hills_give3": {
+   "image": "hills_give3.png",
+   "hint": "Submit the delivery.",
+   "taps": [
+    {
+     "area": "submit",
+     "to": "hills_success",
+     "record": {
+      "type": "delivery",
+      "status": "delivered",
+      "household": "leela",
+      "area": "Ward 4 hills",
+      "quantity": 1,
+      "gps_accuracy_m": 28,
+      "saved_offline": true
+     },
+     "x": 25,
+     "y": 703,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "hills_success": {
+   "image": "hills_success.png",
+   "hint": "Recorded! View the household.",
+   "taps": [
+    {
+     "area": "view",
+     "to": "hills_done",
+     "x": 42,
+     "y": 539,
+     "w": 296,
+     "h": 40
+    }
+   ]
+  },
+  "hills_done": {
+   "image": "hills_done.png",
+   "hint": "Go back.",
+   "taps": [
+    {
+     "area": "back",
+     "to": "hills_done_back",
+     "x": 21,
+     "y": 115,
+     "w": 55,
+     "h": 22
+    }
+   ]
+  },
+  "hills_done_back": {
+   "image": "hills_search.png",
+   "hint": "Back to the home screen.",
+   "taps": [
+    {
+     "area": "back",
+     "to": "hills_end",
+     "x": 21,
+     "y": 115,
+     "w": 55,
+     "h": 22
+    }
+   ]
+  },
+  "hills_no0": {
+   "image": "hills_no0.png",
+   "hint": "Capture the location.",
+   "taps": [
+    {
+     "area": "gps",
+     "to": "hills_no0_seek",
+     "x": 42,
+     "y": 264,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "hills_no0_seek": {
+   "image": "hills_no0_seek.png",
+   "hint": "Finding satellites...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "hills_no0_low",
+     "x": 45,
+     "y": 335,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 900
+  },
+  "hills_no0_low": {
+   "image": "hills_no0_low.png",
+   "hint": "Weak signal here. Give it time...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "hills_no0_fix",
+     "x": 45,
+     "y": 290,
+     "w": 290,
+     "h": 173
+    }
+   ],
+   "auto_ms": 1200
+  },
+  "hills_no0_fix": {
+   "image": "hills_no0_fix.png",
+   "hint": "This is the best we can get. Save it.",
+   "taps": [
+    {
+     "area": "save",
+     "to": "hills_no1",
+     "x": 45,
+     "y": 570,
+     "w": 290,
+     "h": 40
+    }
+   ]
+  },
+  "hills_no1": {
+   "image": "hills_no1.png",
+   "hint": "Nobody is home. Record where they are.",
+   "taps": [
+    {
+     "area": "reason",
+     "to": "hills_no2",
+     "x": 42,
+     "y": 409,
+     "w": 296,
+     "h": 24
+    }
+   ]
+  },
+  "hills_no2": {
+   "image": "hills_no2.png",
+   "hint": "Add the detail.",
+   "taps": [
+    {
+     "area": "why",
+     "to": "hills_no3",
+     "x": 42,
+     "y": 449,
+     "w": 296,
+     "h": 66
+    }
+   ]
+  },
+  "hills_no3": {
+   "image": "hills_no3.png",
+   "hint": "Submit the reason.",
+   "taps": [
+    {
+     "area": "submit",
+     "to": "hills_unable_ok",
+     "record": {
+      "type": "delivery",
+      "status": "not_delivered",
+      "household": "leela",
+      "area": "Ward 4 hills",
+      "quantity": 0,
+      "gps_accuracy_m": 28,
+      "saved_offline": true,
+      "reason": "not at home"
+     },
+     "x": 25,
+     "y": 703,
+     "w": 330,
+     "h": 40
+    }
+   ]
+  },
+  "hills_unable_ok": {
+   "image": "hills_success.png",
+   "hint": "Recorded. View the household.",
+   "taps": [
+    {
+     "area": "view",
+     "to": "hills_notdone",
+     "x": 42,
+     "y": 539,
+     "w": 296,
+     "h": 40
+    }
+   ]
+  },
+  "hills_notdone": {
+   "image": "hills_notdone.png",
+   "hint": "Go back.",
+   "taps": [
+    {
+     "area": "back",
+     "to": "hills_notdone_back",
+     "x": 21,
+     "y": 115,
+     "w": 55,
+     "h": 22
+    }
+   ]
+  },
+  "hills_notdone_back": {
+   "image": "hills_search.png",
+   "hint": "Back to the home screen.",
+   "taps": [
+    {
+     "area": "back",
+     "to": "hills_end",
+     "x": 21,
+     "y": 115,
+     "w": 55,
+     "h": 22
+    }
+   ]
+  },
+  "hills_end": {
+   "image": "hills_end.png",
+   "hint": "Now try to sync.",
+   "taps": [],
+   "end": true
+  },
+  "sync_fail_home": {
+   "image": "sync_fail_home.png",
+   "hint": "Try to send your records.",
+   "taps": [
+    {
+     "area": "sync",
+     "to": "sync_fail_busy",
+     "x": 21,
+     "y": 610,
+     "w": 105,
+     "h": 128
+    }
+   ]
+  },
+  "sync_fail_busy": {
+   "image": "sync_fail_busy.png",
+   "hint": "Sending...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "sync_fail_fail",
+     "x": 148,
+     "y": 307,
+     "w": 85,
+     "h": 85
+    }
+   ],
+   "auto_ms": 1500
+  },
+  "sync_fail_fail": {
+   "image": "sync_fail_fail.png",
+   "hint": "It will sync later. That is OK.",
+   "taps": [
+    {
+     "area": "close",
+     "to": "sync_fail_end",
+     "record": {
+      "type": "sync",
+      "ok": false
+     },
+     "x": 53,
+     "y": 486,
+     "w": 274,
+     "h": 40
+    }
+   ]
+  },
+  "sync_fail_end": {
+   "image": "sync_fail_end.png",
+   "hint": "The records wait on the phone.",
+   "taps": [],
+   "end": true
+  },
+  "sync_ok_home": {
+   "image": "sync_ok_home.png",
+   "hint": "Send today's records.",
+   "taps": [
+    {
+     "area": "sync",
+     "to": "sync_ok_busy",
+     "x": 21,
+     "y": 610,
+     "w": 105,
+     "h": 128
+    }
+   ]
+  },
+  "sync_ok_busy": {
+   "image": "sync_ok_busy.png",
+   "hint": "Sending...",
+   "taps": [
+    {
+     "area": "wait",
+     "to": "sync_ok_done",
+     "x": 148,
+     "y": 307,
+     "w": 85,
+     "h": 85
+    }
+   ],
+   "auto_ms": 1500
+  },
+  "sync_ok_done": {
+   "image": "sync_ok_done.png",
+   "hint": "All records sent.",
+   "taps": [
+    {
+     "area": "close",
+     "to": "sync_ok_end",
+     "record": {
+      "type": "sync",
+      "ok": true
+     },
+     "x": 53,
+     "y": 447,
+     "w": 274,
+     "h": 40
+    }
+   ]
+  },
+  "sync_ok_end": {
+   "image": "sync_ok_end.png",
+   "hint": "Up to date.",
+   "taps": [],
+   "end": true
+  }
+ }
+}

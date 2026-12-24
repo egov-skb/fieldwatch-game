@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "image": "tick.png",
+  "frameWidth": 48,
+  "frameHeight": 56,
+  "columns": 12,
+  "rows": 8
+ },
+ "clips": {
+  "idle": {
+   "row": 0,
+   "start": 0,
+   "end": 11,
+   "fps": 5.2632,
+   "loop": true
+  },
+  "talk": {
+   "row": 1,
+   "start": 0,
+   "end": 11,
+   "fps": 8.3333,
+   "loop": true
+  },
+  "act": {
+   "row": 2,
+   "start": 0,
+   "end": 11,
+   "fps": 4.7619,
+   "loop": true
+  },
+  "walk": {
+   "row": 3,
+   "start": 0,
+   "end": 5,
+   "fps": 10.0,
+   "loop": true
+  },
+  "happy": {
+   "row": 4,
+   "start": 0,
+   "end": 11,
+   "fps": 10.0,
+   "loop": true
+  },
+  "think": {
+   "row": 5,
+   "start": 0,
+   "end": 11,
+   "fps": 4.3478,
+   "loop": true
+  },
+  "wave": {
+   "row": 6,
+   "start": 0,
+   "end": 7,
+   "fps": 6.6667,
+   "loop": true
+  },
+  "wow": {
+   "row": 7,
+   "start": 0,
+   "end": 11,
+   "fps": 5.2632,
+   "loop": true
+  }
+ }
+}

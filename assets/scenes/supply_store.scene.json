@@ -1,0 +1,37 @@
+{
+  "version": 11,
+  "name": "supply_store",
+  "mode": "2d",
+  "entities": [
+    {
+      "name": "Background",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 160.0,
+              "y": 90.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "SpriteComponent",
+          "fields": {
+            "spritePath": "assets/environments/supply_store.png",
+            "pixelArt": true
+          }
+        },
+        {
+          "type": "LayerComponent",
+          "fields": {
+            "layerId": "background",
+            "layer": -10
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+ "meta": {
+  "image": "samuel.png",
+  "frameWidth": 48,
+  "frameHeight": 56,
+  "columns": 6,
+  "rows": 4
+ },
+ "clips": {
+  "idle": {
+   "row": 0,
+   "start": 0,
+   "end": 3,
+   "fps": 3.8462,
+   "loop": true
+  },
+  "talk": {
+   "row": 1,
+   "start": 0,
+   "end": 3,
+   "fps": 7.1429,
+   "loop": true
+  },
+  "act": {
+   "row": 2,
+   "start": 0,
+   "end": 3,
+   "fps": 3.8462,
+   "loop": true
+  },
+  "walk": {
+   "row": 3,
+   "start": 0,
+   "end": 5,
+   "fps": 9.0909,
+   "loop": true
+  }
+ }
+}

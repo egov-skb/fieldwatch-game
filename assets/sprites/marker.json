@@ -1,0 +1,25 @@
+{
+ "meta": {
+  "image": "marker.png",
+  "frameWidth": 16,
+  "frameHeight": 16,
+  "columns": 1,
+  "rows": 2
+ },
+ "clips": {
+  "look": {
+   "row": 0,
+   "start": 0,
+   "end": 0,
+   "fps": 5.0,
+   "loop": true
+  },
+  "seen": {
+   "row": 1,
+   "start": 0,
+   "end": 0,
+   "fps": 5.0,
+   "loop": true
+  }
+ }
+}

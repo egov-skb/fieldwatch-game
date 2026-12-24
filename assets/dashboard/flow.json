@@ -1,0 +1,2153 @@
+{
+ "size": [
+  1280,
+  720
+ ],
+ "screen": [
+  0,
+  0,
+  1280,
+  720
+ ],
+ "image_scale": 1.5,
+ "note": "Coordinates use the units of size; images are image_scale times larger. All people are fictional.",
+ "chapters": {
+  "list_ooo": {
+   "title": "Aisha's dashboard",
+   "start": "list_ooo_01"
+  },
+  "list_ooc": {
+   "title": "Aisha's dashboard",
+   "start": "list_ooc_01"
+  },
+  "list_ood": {
+   "title": "Aisha's dashboard",
+   "start": "list_ood_01"
+  },
+  "list_oco": {
+   "title": "Aisha's dashboard",
+   "start": "list_oco_01"
+  },
+  "list_occ": {
+   "title": "Aisha's dashboard",
+   "start": "list_occ_01"
+  },
+  "list_ocd": {
+   "title": "Aisha's dashboard",
+   "start": "list_ocd_01"
+  },
+  "list_odo": {
+   "title": "Aisha's dashboard",
+   "start": "list_odo_01"
+  },
+  "list_odc": {
+   "title": "Aisha's dashboard",
+   "start": "list_odc_01"
+  },
+  "list_odd": {
+   "title": "Aisha's dashboard",
+   "start": "list_odd_01"
+  },
+  "list_coo": {
+   "title": "Aisha's dashboard",
+   "start": "list_coo_01"
+  },
+  "list_coc": {
+   "title": "Aisha's dashboard",
+   "start": "list_coc_01"
+  },
+  "list_cod": {
+   "title": "Aisha's dashboard",
+   "start": "list_cod_01"
+  },
+  "list_cco": {
+   "title": "Aisha's dashboard",
+   "start": "list_cco_01"
+  },
+  "list_cdo": {
+   "title": "Aisha's dashboard",
+   "start": "list_cdo_01"
+  },
+  "list_doo": {
+   "title": "Aisha's dashboard",
+   "start": "list_doo_01"
+  },
+  "list_doc": {
+   "title": "Aisha's dashboard",
+   "start": "list_doc_01"
+  },
+  "list_dod": {
+   "title": "Aisha's dashboard",
+   "start": "list_dod_01"
+  },
+  "list_dco": {
+   "title": "Aisha's dashboard",
+   "start": "list_dco_01"
+  },
+  "list_ddo": {
+   "title": "Aisha's dashboard",
+   "start": "list_ddo_01"
+  },
+  "open_market": {
+   "title": "Flag #1031",
+   "start": "open_market_01"
+  },
+  "market_d0": {
+   "title": "Poor GPS signal",
+   "start": "market_d0_01"
+  },
+  "market_d1": {
+   "title": "Records entered together later",
+   "start": "market_d1_01"
+  },
+  "market_d2": {
+   "title": "Approved extra hours",
+   "start": "market_d2_01"
+  },
+  "market_f0s": {
+   "title": "Repeat all 24 visits",
+   "start": "market_f0s_01"
+  },
+  "market_f0m": {
+   "title": "Repeat all 24 visits",
+   "start": "market_f0m_01"
+  },
+  "market_f1s": {
+   "title": "Ask why the work was rushed",
+   "start": "market_f1s_01"
+  },
+  "market_f1m": {
+   "title": "Ask why the work was rushed",
+   "start": "market_f1m_01"
+  },
+  "market_f2s": {
+   "title": "Move the worker to another ward",
+   "start": "market_f2s_01"
+  },
+  "market_f2m": {
+   "title": "Move the worker to another ward",
+   "start": "market_f2m_01"
+  },
+  "open_hills": {
+   "title": "Flag #1033",
+   "start": "open_hills_01"
+  },
+  "hills_d0": {
+   "title": "No network in the area",
+   "start": "hills_d0_01"
+  },
+  "hills_d1": {
+   "title": "Records entered together later",
+   "start": "hills_d1_01"
+  },
+  "hills_d2": {
+   "title": "The phone was broken",
+   "start": "hills_d2_01"
+  },
+  "hills_f0s": {
+   "title": "Ask for the visits to be redone",
+   "start": "hills_f0s_01"
+  },
+  "hills_f0m": {
+   "title": "Ask for the visits to be redone",
+   "start": "hills_f0m_01"
+  },
+  "hills_f1s": {
+   "title": "Remind the team to sync daily",
+   "start": "hills_f1s_01"
+  },
+  "hills_f1m": {
+   "title": "Remind the team to sync daily",
+   "start": "hills_f1m_01"
+  },
+  "hills_f2s": {
+   "title": "Pause work in the hills",
+   "start": "hills_f2s_01"
+  },
+  "hills_f2m": {
+   "title": "Pause work in the hills",
+   "start": "hills_f2m_01"
+  },
+  "open_stock": {
+   "title": "Flag #1032",
+   "start": "open_stock_01"
+  },
+  "stock_d0": {
+   "title": "Counting mistake",
+   "start": "stock_d0_01"
+  },
+  "stock_d1": {
+   "title": "Stock not accepted in the app yet",
+   "start": "stock_d1_01"
+  },
+  "stock_d2": {
+   "title": "Small gap, no reason needed",
+   "start": "stock_d2_01"
+  },
+  "stock_f0s": {
+   "title": "Order 10 more packs",
+   "start": "stock_f0s_01"
+  },
+  "stock_f0m": {
+   "title": "Order 10 more packs",
+   "start": "stock_f0m_01"
+  },
+  "stock_f1s": {
+   "title": "Count the whole store again",
+   "start": "stock_f1s_01"
+  },
+  "stock_f1m": {
+   "title": "Count the whole store again",
+   "start": "stock_f1m_01"
+  },
+  "stock_f2s": {
+   "title": "Record the loan for both teams",
+   "start": "stock_f2s_01"
+  },
+  "stock_f2m": {
+   "title": "Record the loan for both teams",
+   "start": "stock_f2m_01"
+  },
+  "reported": {
+   "title": "Meera's dashboard",
+   "start": "reported_01"
+  },
+  "week_ccc": {
+   "title": "Samuel's dashboard",
+   "start": "week_ccc_01"
+  },
+  "week_ccd": {
+   "title": "Samuel's dashboard",
+   "start": "week_ccd_01"
+  },
+  "week_cdc": {
+   "title": "Samuel's dashboard",
+   "start": "week_cdc_01"
+  },
+  "week_cdd": {
+   "title": "Samuel's dashboard",
+   "start": "week_cdd_01"
+  },
+  "week_dcc": {
+   "title": "Samuel's dashboard",
+   "start": "week_dcc_01"
+  },
+  "week_dcd": {
+   "title": "Samuel's dashboard",
+   "start": "week_dcd_01"
+  },
+  "week_ddc": {
+   "title": "Samuel's dashboard",
+   "start": "week_ddc_01"
+  },
+  "week_ddd": {
+   "title": "Samuel's dashboard",
+   "start": "week_ddd_01"
+  },
+  "learned": {
+   "title": "Learned rules",
+   "start": "learned_01"
+  },
+  "learned_accept": {
+   "title": "Learned rules",
+   "start": "learned_accept_01"
+  },
+  "learned_reject": {
+   "title": "Learned rules",
+   "start": "learned_reject_01"
+  }
+ },
+ "steps": {
+  "list_ooo_01": {
+   "image": "list_ooo_01.webp",
+   "hint": "The day's records are in. These flags are worth checking.",
+   "auto_ms": 2200,
+   "taps": [
+    {
+     "area": "wait",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 720,
+     "to": "list_ooo_02"
+    }
+   ]
+  },
+  "list_ooo_02": {
+   "image": "list_ooo_02.webp",
+   "hint": "Which flag do you check first?",
+   "choice": true,
+   "taps": [
+    {
+     "area": "market",
+     "x": 1138,
+     "y": 512,
+     "w": 102,
+     "h": 32,
+     "to": "list_ooo_03"
+    },
+    {
+     "area": "hills",
+     "x": 1138,
+     "y": 587,
+     "w": 102,
+     "h": 32,
+     "to": "list_ooo_03"
+    },
+    {
+     "area": "stock",
+     "x": 1138,
+     "y": 654,
+     "w": 102,
+     "h": 32,
+     "to": "list_ooo_03"
+    }
+   ]
+  },
+  "list_ooc_01": {
+   "image": "list_ooc_01.webp",
+   "hint": "Which flag do you check first?",
+   "choice": true,
+   "taps": [
+    {
+     "area": "market",
+     "x": 1138,
+     "y": 579,
+     "w": 102,
+     "h": 32,
+     "to": "list_ooc_02"
+    },
+    {
+     "area": "hills",
+     "x": 1138,
+     "y": 654,
+     "w": 102,
+     "h": 32,
+     "to": "list_ooc_02"
+    }
+   ]
+  },
+  "list_ood_01": {
+   "image": "list_ood_01.webp",
+   "hint": "Which flag do you check first?",
+   "choice": true,
+   "taps": [
+    {
+     "area": "market",
+     "x": 1138,
+     "y": 579,
+     "w": 102,
+     "h": 32,
+     "to": "list_ood_02"
+    },
+    {
+     "area": "hills",
+     "x": 1138,
+     "y": 654,
+     "w": 102,
+     "h": 32,
+     "to": "list_ood_02"
+    }
+   ]
+  },
+  "list_oco_01": {
+   "image": "list_oco_01.webp",
+   "hint": "Which flag do you check first?",
+   "choice": true,
+   "taps": [
+    {
+     "area": "market",
+     "x": 1138,
+     "y": 579,
+     "w": 102,
+     "h": 32,
+     "to": "list_oco_02"
+    },
+    {
+     "area": "stock",
+     "x": 1138,
+     "y": 654,
+     "w": 102,
+     "h": 32,
+     "to": "list_oco_02"
+    }
+   ]
+  },
+  "list_occ_01": {
+   "image": "list_occ_01.webp",
+   "hint": "One flag is left. Start the review.",
+   "choice": true,
+   "taps": [
+    {
+     "area": "market",
+     "x": 1138,
+     "y": 633,
+     "w": 102,
+     "h": 32,
+     "to": "list_occ_02"
+    }
+   ]
+  },
+  "list_ocd_01": {
+   "image": "list_ocd_01.webp",
+   "hint": "One flag is left. Start the review.",
+   "choice": true,
+   "taps": [
+    {
+     "area": "market",
+     "x": 1138,
+     "y": 633,
+     "w": 102,
+     "h": 32,
+     "to": "list_ocd_02"
+    }
+   ]
+  },
+  "list_odo_01": {
+   "image": "list_odo_01.webp",
+   "hint": "Which flag do you check first?",
+   "choice": true,
+   "taps": [
+    {
+     "area": "market",
+     "x": 1138,
+     "y": 579,
+     "w": 102,
+     "h": 32,
+     "to": "list_odo_02"
+    },
+    {
+     "area": "stock",
+     "x": 1138,
+     "y": 654,
+     "w": 102,
+     "h": 32,
+     "to": "list_odo_02"
+    }
+   ]
+  },
+  "list_odc_01": {
+   "image": "list_ocd_01.webp",
+   "hint": "One flag is left. Start the review.",
+   "choice": true,
+   "taps": [
+    {
+     "area": "market",
+     "x": 1138,
+     "y": 633,
+     "w": 102,
+     "h": 32,
+     "to": "list_odc_02"
+    }
+   ]
+  },
+  "list_odd_01": {
+   "image": "list_odd_01.webp",
+   "hint": "One flag is left. Start the review.",
+   "choice": true,
+   "taps": [
+    {
+     "area": "market",
+     "x": 1138,
+     "y": 633,
+     "w": 102,
+     "h": 32,
+     "to": "list_odd_02"
+    }
+   ]
+  },
+  "list_coo_01": {
+   "image": "list_coo_01.webp",
+   "hint": "Which flag do you check first?",
+   "choice": true,
+   "taps": [
+    {
+     "area": "hills",
+     "x": 1138,
+     "y": 576,
+     "w": 102,
+     "h": 32,
+     "to": "list_coo_02"
+    },
+    {
+     "area": "stock",
+     "x": 1138,
+     "y": 649,
+     "w": 102,
+     "h": 32,
+     "to": "list_coo_02"
+    }
+   ]
+  },
+  "list_coc_01": {
+   "image": "list_coc_01.webp",
+   "hint": "One flag is left. Start the review.",
+   "choice": true,
+   "taps": [
+    {
+     "area": "hills",
+     "x": 1138,
+     "y": 623,
+     "w": 102,
+     "h": 32,
+     "to": "list_coc_02"
+    }
+   ]
+  },
+  "list_cod_01": {
+   "image": "list_cod_01.webp",
+   "hint": "One flag is left. Start the review.",
+   "choice": true,
+   "taps": [
+    {
+     "area": "hills",
+     "x": 1138,
+     "y": 623,
+     "w": 102,
+     "h": 32,
+     "to": "list_cod_02"
+    }
+   ]
+  },
+  "list_cco_01": {
+   "image": "list_cco_01.webp",
+   "hint": "One flag is left. Start the review.",
+   "choice": true,
+   "taps": [
+    {
+     "area": "stock",
+     "x": 1138,
+     "y": 623,
+     "w": 102,
+     "h": 32,
+     "to": "list_cco_02"
+    }
+   ]
+  },
+  "list_cdo_01": {
+   "image": "list_cdo_01.webp",
+   "hint": "One flag is left. Start the review.",
+   "choice": true,
+   "taps": [
+    {
+     "area": "stock",
+     "x": 1138,
+     "y": 623,
+     "w": 102,
+     "h": 32,
+     "to": "list_cdo_02"
+    }
+   ]
+  },
+  "list_doo_01": {
+   "image": "list_doo_01.webp",
+   "hint": "Which flag do you check first?",
+   "choice": true,
+   "taps": [
+    {
+     "area": "hills",
+     "x": 1138,
+     "y": 576,
+     "w": 102,
+     "h": 32,
+     "to": "list_doo_02"
+    },
+    {
+     "area": "stock",
+     "x": 1138,
+     "y": 649,
+     "w": 102,
+     "h": 32,
+     "to": "list_doo_02"
+    }
+   ]
+  },
+  "list_doc_01": {
+   "image": "list_cod_01.webp",
+   "hint": "One flag is left. Start the review.",
+   "choice": true,
+   "taps": [
+    {
+     "area": "hills",
+     "x": 1138,
+     "y": 623,
+     "w": 102,
+     "h": 32,
+     "to": "list_doc_02"
+    }
+   ]
+  },
+  "list_dod_01": {
+   "image": "list_dod_01.webp",
+   "hint": "One flag is left. Start the review.",
+   "choice": true,
+   "taps": [
+    {
+     "area": "hills",
+     "x": 1138,
+     "y": 623,
+     "w": 102,
+     "h": 32,
+     "to": "list_dod_02"
+    }
+   ]
+  },
+  "list_dco_01": {
+   "image": "list_cdo_01.webp",
+   "hint": "One flag is left. Start the review.",
+   "choice": true,
+   "taps": [
+    {
+     "area": "stock",
+     "x": 1138,
+     "y": 623,
+     "w": 102,
+     "h": 32,
+     "to": "list_dco_02"
+    }
+   ]
+  },
+  "list_ddo_01": {
+   "image": "list_ddo_01.webp",
+   "hint": "One flag is left. Start the review.",
+   "choice": true,
+   "taps": [
+    {
+     "area": "stock",
+     "x": 1138,
+     "y": 623,
+     "w": 102,
+     "h": 32,
+     "to": "list_ddo_02"
+    }
+   ]
+  },
+  "open_market_01": {
+   "image": "open_market_01.webp",
+   "hint": "Read why. Then check the possible innocent reason.",
+   "taps": [
+    {
+     "area": "innocent",
+     "x": 92,
+     "y": 467,
+     "w": 708,
+     "h": 43,
+     "to": "open_market_02"
+    }
+   ]
+  },
+  "market_d0_01": {
+   "image": "market_d0_01.webp",
+   "hint": "Save the reason. A dismissed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 839,
+     "y": 646,
+     "w": 91,
+     "h": 42,
+     "to": "market_d0_02"
+    }
+   ]
+  },
+  "market_d0_02": {
+   "image": "market_d0_02.webp",
+   "hint": "Dismissed. The reason stays with the flag.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 64,
+     "to": "market_d0_03"
+    }
+   ]
+  },
+  "market_d1_01": {
+   "image": "market_d1_01.webp",
+   "hint": "Save the reason. A dismissed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 839,
+     "y": 646,
+     "w": 91,
+     "h": 42,
+     "to": "market_d1_02"
+    }
+   ]
+  },
+  "market_d1_02": {
+   "image": "market_d1_02.webp",
+   "hint": "Dismissed. The reason stays with the flag.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 64,
+     "to": "market_d1_03"
+    }
+   ]
+  },
+  "market_d2_01": {
+   "image": "market_d2_01.webp",
+   "hint": "Save the reason. A dismissed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 839,
+     "y": 646,
+     "w": 91,
+     "h": 42,
+     "to": "market_d2_02"
+    }
+   ]
+  },
+  "market_d2_02": {
+   "image": "market_d2_02.webp",
+   "hint": "Dismissed. The reason stays with the flag.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 64,
+     "to": "market_d2_03"
+    }
+   ]
+  },
+  "market_f0s_01": {
+   "image": "market_f0s_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "market_f0s_02"
+    }
+   ]
+  },
+  "market_f0s_02": {
+   "image": "market_f0s_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "market_f0s_03"
+    }
+   ]
+  },
+  "market_f0s_03": {
+   "image": "market_f0s_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "market_f0s_04"
+    }
+   ]
+  },
+  "market_f0s_04": {
+   "image": "market_f0s_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "market_f0s_05"
+    }
+   ]
+  },
+  "market_f0m_01": {
+   "image": "market_f0m_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "market_f0m_02"
+    }
+   ]
+  },
+  "market_f0m_02": {
+   "image": "market_f0m_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "market_f0m_03"
+    }
+   ]
+  },
+  "market_f0m_03": {
+   "image": "market_f0m_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "market_f0m_04"
+    }
+   ]
+  },
+  "market_f0m_04": {
+   "image": "market_f0m_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "market_f0m_05"
+    }
+   ]
+  },
+  "market_f1s_01": {
+   "image": "market_f0s_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "market_f1s_02"
+    }
+   ]
+  },
+  "market_f1s_02": {
+   "image": "market_f1s_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "market_f1s_03"
+    }
+   ]
+  },
+  "market_f1s_03": {
+   "image": "market_f1s_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "market_f1s_04"
+    }
+   ]
+  },
+  "market_f1s_04": {
+   "image": "market_f1s_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "market_f1s_05"
+    }
+   ]
+  },
+  "market_f1m_01": {
+   "image": "market_f0m_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "market_f1m_02"
+    }
+   ]
+  },
+  "market_f1m_02": {
+   "image": "market_f1m_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "market_f1m_03"
+    }
+   ]
+  },
+  "market_f1m_03": {
+   "image": "market_f1m_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "market_f1m_04"
+    }
+   ]
+  },
+  "market_f1m_04": {
+   "image": "market_f1m_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "market_f1m_05"
+    }
+   ]
+  },
+  "market_f2s_01": {
+   "image": "market_f0s_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "market_f2s_02"
+    }
+   ]
+  },
+  "market_f2s_02": {
+   "image": "market_f2s_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "market_f2s_03"
+    }
+   ]
+  },
+  "market_f2s_03": {
+   "image": "market_f2s_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "market_f2s_04"
+    }
+   ]
+  },
+  "market_f2s_04": {
+   "image": "market_f2s_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "market_f2s_05"
+    }
+   ]
+  },
+  "market_f2m_01": {
+   "image": "market_f0m_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "market_f2m_02"
+    }
+   ]
+  },
+  "market_f2m_02": {
+   "image": "market_f2m_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "market_f2m_03"
+    }
+   ]
+  },
+  "market_f2m_03": {
+   "image": "market_f2m_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "market_f2m_04"
+    }
+   ]
+  },
+  "market_f2m_04": {
+   "image": "market_f2m_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "market_f2m_05"
+    }
+   ]
+  },
+  "open_hills_01": {
+   "image": "open_hills_01.webp",
+   "hint": "Read why. Then check the possible innocent reason.",
+   "taps": [
+    {
+     "area": "innocent",
+     "x": 92,
+     "y": 412,
+     "w": 708,
+     "h": 65,
+     "to": "open_hills_02"
+    }
+   ]
+  },
+  "hills_d0_01": {
+   "image": "hills_d0_01.webp",
+   "hint": "Save the reason. A dismissed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 839,
+     "y": 646,
+     "w": 91,
+     "h": 42,
+     "to": "hills_d0_02"
+    }
+   ]
+  },
+  "hills_d0_02": {
+   "image": "hills_d0_02.webp",
+   "hint": "Dismissed. The reason stays with the flag.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 64,
+     "to": "hills_d0_03"
+    }
+   ]
+  },
+  "hills_d1_01": {
+   "image": "hills_d1_01.webp",
+   "hint": "Save the reason. A dismissed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 839,
+     "y": 646,
+     "w": 91,
+     "h": 42,
+     "to": "hills_d1_02"
+    }
+   ]
+  },
+  "hills_d1_02": {
+   "image": "hills_d1_02.webp",
+   "hint": "Dismissed. The reason stays with the flag.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 64,
+     "to": "hills_d1_03"
+    }
+   ]
+  },
+  "hills_d2_01": {
+   "image": "hills_d2_01.webp",
+   "hint": "Save the reason. A dismissed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 839,
+     "y": 646,
+     "w": 91,
+     "h": 42,
+     "to": "hills_d2_02"
+    }
+   ]
+  },
+  "hills_d2_02": {
+   "image": "hills_d2_02.webp",
+   "hint": "Dismissed. The reason stays with the flag.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 64,
+     "to": "hills_d2_03"
+    }
+   ]
+  },
+  "hills_f0s_01": {
+   "image": "hills_f0s_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "hills_f0s_02"
+    }
+   ]
+  },
+  "hills_f0s_02": {
+   "image": "hills_f0s_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "hills_f0s_03"
+    }
+   ]
+  },
+  "hills_f0s_03": {
+   "image": "hills_f0s_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "hills_f0s_04"
+    }
+   ]
+  },
+  "hills_f0s_04": {
+   "image": "hills_f0s_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "hills_f0s_05"
+    }
+   ]
+  },
+  "hills_f0m_01": {
+   "image": "hills_f0m_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "hills_f0m_02"
+    }
+   ]
+  },
+  "hills_f0m_02": {
+   "image": "hills_f0m_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "hills_f0m_03"
+    }
+   ]
+  },
+  "hills_f0m_03": {
+   "image": "hills_f0m_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "hills_f0m_04"
+    }
+   ]
+  },
+  "hills_f0m_04": {
+   "image": "hills_f0m_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "hills_f0m_05"
+    }
+   ]
+  },
+  "hills_f1s_01": {
+   "image": "hills_f0s_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "hills_f1s_02"
+    }
+   ]
+  },
+  "hills_f1s_02": {
+   "image": "hills_f1s_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "hills_f1s_03"
+    }
+   ]
+  },
+  "hills_f1s_03": {
+   "image": "hills_f1s_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "hills_f1s_04"
+    }
+   ]
+  },
+  "hills_f1s_04": {
+   "image": "hills_f1s_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "hills_f1s_05"
+    }
+   ]
+  },
+  "hills_f1m_01": {
+   "image": "hills_f0m_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "hills_f1m_02"
+    }
+   ]
+  },
+  "hills_f1m_02": {
+   "image": "hills_f1m_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "hills_f1m_03"
+    }
+   ]
+  },
+  "hills_f1m_03": {
+   "image": "hills_f1m_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "hills_f1m_04"
+    }
+   ]
+  },
+  "hills_f1m_04": {
+   "image": "hills_f1m_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "hills_f1m_05"
+    }
+   ]
+  },
+  "hills_f2s_01": {
+   "image": "hills_f0s_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "hills_f2s_02"
+    }
+   ]
+  },
+  "hills_f2s_02": {
+   "image": "hills_f2s_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "hills_f2s_03"
+    }
+   ]
+  },
+  "hills_f2s_03": {
+   "image": "hills_f2s_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "hills_f2s_04"
+    }
+   ]
+  },
+  "hills_f2s_04": {
+   "image": "hills_f2s_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "hills_f2s_05"
+    }
+   ]
+  },
+  "hills_f2m_01": {
+   "image": "hills_f0m_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "hills_f2m_02"
+    }
+   ]
+  },
+  "hills_f2m_02": {
+   "image": "hills_f2m_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "hills_f2m_03"
+    }
+   ]
+  },
+  "hills_f2m_03": {
+   "image": "hills_f2m_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "hills_f2m_04"
+    }
+   ]
+  },
+  "hills_f2m_04": {
+   "image": "hills_f2m_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "hills_f2m_05"
+    }
+   ]
+  },
+  "open_stock_01": {
+   "image": "open_stock_01.webp",
+   "hint": "Read why. Then check the possible innocent reason.",
+   "taps": [
+    {
+     "area": "innocent",
+     "x": 92,
+     "y": 619,
+     "w": 708,
+     "h": 65,
+     "to": "open_stock_02"
+    }
+   ]
+  },
+  "stock_d0_01": {
+   "image": "stock_d0_01.webp",
+   "hint": "Save the reason. A dismissed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 839,
+     "y": 646,
+     "w": 91,
+     "h": 42,
+     "to": "stock_d0_02"
+    }
+   ]
+  },
+  "stock_d0_02": {
+   "image": "stock_d0_02.webp",
+   "hint": "Dismissed. The reason stays with the flag.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 64,
+     "to": "stock_d0_03"
+    }
+   ]
+  },
+  "stock_d1_01": {
+   "image": "stock_d1_01.webp",
+   "hint": "Save the reason. A dismissed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 839,
+     "y": 646,
+     "w": 91,
+     "h": 42,
+     "to": "stock_d1_02"
+    }
+   ]
+  },
+  "stock_d1_02": {
+   "image": "stock_d1_02.webp",
+   "hint": "Dismissed. The reason stays with the flag.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 64,
+     "to": "stock_d1_03"
+    }
+   ]
+  },
+  "stock_d2_01": {
+   "image": "stock_d2_01.webp",
+   "hint": "Save the reason. A dismissed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 839,
+     "y": 646,
+     "w": 91,
+     "h": 42,
+     "to": "stock_d2_02"
+    }
+   ]
+  },
+  "stock_d2_02": {
+   "image": "stock_d2_02.webp",
+   "hint": "Dismissed. The reason stays with the flag.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 64,
+     "to": "stock_d2_03"
+    }
+   ]
+  },
+  "stock_f0s_01": {
+   "image": "stock_f0s_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "stock_f0s_02"
+    }
+   ]
+  },
+  "stock_f0s_02": {
+   "image": "stock_f0s_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "stock_f0s_03"
+    }
+   ]
+  },
+  "stock_f0s_03": {
+   "image": "stock_f0s_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "stock_f0s_04"
+    }
+   ]
+  },
+  "stock_f0s_04": {
+   "image": "stock_f0s_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "stock_f0s_05"
+    }
+   ]
+  },
+  "stock_f0m_01": {
+   "image": "stock_f0m_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "stock_f0m_02"
+    }
+   ]
+  },
+  "stock_f0m_02": {
+   "image": "stock_f0m_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "stock_f0m_03"
+    }
+   ]
+  },
+  "stock_f0m_03": {
+   "image": "stock_f0m_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "stock_f0m_04"
+    }
+   ]
+  },
+  "stock_f0m_04": {
+   "image": "stock_f0m_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "stock_f0m_05"
+    }
+   ]
+  },
+  "stock_f1s_01": {
+   "image": "stock_f0s_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "stock_f1s_02"
+    }
+   ]
+  },
+  "stock_f1s_02": {
+   "image": "stock_f1s_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "stock_f1s_03"
+    }
+   ]
+  },
+  "stock_f1s_03": {
+   "image": "stock_f1s_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "stock_f1s_04"
+    }
+   ]
+  },
+  "stock_f1s_04": {
+   "image": "stock_f1s_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "stock_f1s_05"
+    }
+   ]
+  },
+  "stock_f1m_01": {
+   "image": "stock_f0m_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "stock_f1m_02"
+    }
+   ]
+  },
+  "stock_f1m_02": {
+   "image": "stock_f1m_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "stock_f1m_03"
+    }
+   ]
+  },
+  "stock_f1m_03": {
+   "image": "stock_f1m_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "stock_f1m_04"
+    }
+   ]
+  },
+  "stock_f1m_04": {
+   "image": "stock_f1m_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 302,
+     "to": "stock_f1m_05"
+    }
+   ]
+  },
+  "stock_f2s_01": {
+   "image": "stock_f0s_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "stock_f2s_02"
+    }
+   ]
+  },
+  "stock_f2s_02": {
+   "image": "stock_f2s_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "stock_f2s_03"
+    }
+   ]
+  },
+  "stock_f2s_03": {
+   "image": "stock_f2s_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "stock_f2s_04"
+    }
+   ]
+  },
+  "stock_f2s_04": {
+   "image": "stock_f2s_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 323,
+     "to": "stock_f2s_05"
+    }
+   ]
+  },
+  "stock_f2m_01": {
+   "image": "stock_f0m_01.webp",
+   "hint": "Save what you found.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 837,
+     "y": 544,
+     "w": 93,
+     "h": 42,
+     "to": "stock_f2m_02"
+    }
+   ]
+  },
+  "stock_f2m_02": {
+   "image": "stock_f2m_02.webp",
+   "hint": "Save what you do about it.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 797,
+     "y": 539,
+     "w": 134,
+     "h": 42,
+     "to": "stock_f2m_03"
+    }
+   ]
+  },
+  "stock_f2m_03": {
+   "image": "stock_f2m_03.webp",
+   "hint": "Say what changed. A closed flag is final.",
+   "taps": [
+    {
+     "area": "save",
+     "x": 855,
+     "y": 494,
+     "w": 75,
+     "h": 42,
+     "to": "stock_f2m_04"
+    }
+   ]
+  },
+  "stock_f2m_04": {
+   "image": "stock_f2m_04.webp",
+   "hint": "Closed. The next person can read every step.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 837,
+     "y": 74,
+     "w": 418,
+     "h": 323,
+     "to": "stock_f2m_05"
+    }
+   ]
+  },
+  "reported_01": {
+   "image": "reported_01.webp",
+   "hint": "Nobody opened this flag in time. Open it.",
+   "taps": [
+    {
+     "area": "open",
+     "x": 1181,
+     "y": 590,
+     "w": 59,
+     "h": 32,
+     "to": "reported_02"
+    }
+   ]
+  },
+  "reported_02": {
+   "image": "reported_02.webp",
+   "hint": "You can read it, but not change it. Go and find out why.",
+   "taps": [
+    {
+     "area": "read only",
+     "x": 857,
+     "y": 161,
+     "w": 378,
+     "h": 104,
+     "to": "reported_03"
+    }
+   ]
+  },
+  "week_ccc_01": {
+   "image": "week_ccc_01.webp",
+   "hint": "The whole campaign on one page. One flag was reported.",
+   "taps": [
+    {
+     "area": "numbers",
+     "x": 72,
+     "y": 213,
+     "w": 1184,
+     "h": 137,
+     "to": "week_ccc_02"
+    }
+   ]
+  },
+  "week_ccd_01": {
+   "image": "week_ccd_01.webp",
+   "hint": "The whole campaign on one page. One flag was reported.",
+   "taps": [
+    {
+     "area": "numbers",
+     "x": 72,
+     "y": 213,
+     "w": 1184,
+     "h": 137,
+     "to": "week_ccd_02"
+    }
+   ]
+  },
+  "week_cdc_01": {
+   "image": "week_ccd_01.webp",
+   "hint": "The whole campaign on one page. One flag was reported.",
+   "taps": [
+    {
+     "area": "numbers",
+     "x": 72,
+     "y": 213,
+     "w": 1184,
+     "h": 137,
+     "to": "week_cdc_02"
+    }
+   ]
+  },
+  "week_cdd_01": {
+   "image": "week_cdd_01.webp",
+   "hint": "The whole campaign on one page. One flag was reported.",
+   "taps": [
+    {
+     "area": "numbers",
+     "x": 72,
+     "y": 213,
+     "w": 1184,
+     "h": 137,
+     "to": "week_cdd_02"
+    }
+   ]
+  },
+  "week_dcc_01": {
+   "image": "week_dcc_01.webp",
+   "hint": "The whole campaign on one page. One flag was reported.",
+   "taps": [
+    {
+     "area": "numbers",
+     "x": 72,
+     "y": 213,
+     "w": 1184,
+     "h": 137,
+     "to": "week_dcc_02"
+    }
+   ]
+  },
+  "week_dcd_01": {
+   "image": "week_dcd_01.webp",
+   "hint": "The whole campaign on one page. One flag was reported.",
+   "taps": [
+    {
+     "area": "numbers",
+     "x": 72,
+     "y": 213,
+     "w": 1184,
+     "h": 137,
+     "to": "week_dcd_02"
+    }
+   ]
+  },
+  "week_ddc_01": {
+   "image": "week_dcd_01.webp",
+   "hint": "The whole campaign on one page. One flag was reported.",
+   "taps": [
+    {
+     "area": "numbers",
+     "x": 72,
+     "y": 213,
+     "w": 1184,
+     "h": 137,
+     "to": "week_ddc_02"
+    }
+   ]
+  },
+  "week_ddd_01": {
+   "image": "week_ddd_01.webp",
+   "hint": "The whole campaign on one page. One flag was reported.",
+   "taps": [
+    {
+     "area": "numbers",
+     "x": 72,
+     "y": 213,
+     "w": 1184,
+     "h": 137,
+     "to": "week_ddd_02"
+    }
+   ]
+  },
+  "learned_01": {
+   "image": "learned_01.webp",
+   "hint": "FieldWatch suggests a new limit. You decide.",
+   "taps": [
+    {
+     "area": "suggestion",
+     "x": 72,
+     "y": 123,
+     "w": 1184,
+     "h": 311,
+     "to": "learned_02"
+    }
+   ]
+  },
+  "learned_accept_01": {
+   "image": "learned_accept_01.webp",
+   "hint": "Scroll down.",
+   "auto_ms": 1200,
+   "taps": [
+    {
+     "area": "wait",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 720,
+     "to": "learned_accept_02"
+    }
+   ]
+  },
+  "learned_accept_02": {
+   "image": "learned_accept_02.webp",
+   "hint": "Accept it for the next campaign.",
+   "taps": [
+    {
+     "area": "accept",
+     "x": 92,
+     "y": 339,
+     "w": 246,
+     "h": 42,
+     "to": "learned_accept_03"
+    }
+   ]
+  },
+  "learned_accept_03": {
+   "image": "learned_accept_03.webp",
+   "hint": "Decided. Nothing changes in the campaign that runs now.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 92,
+     "y": 451,
+     "w": 1144,
+     "h": 80,
+     "to": "learned_accept_04"
+    }
+   ]
+  },
+  "learned_reject_01": {
+   "image": "learned_reject_01.webp",
+   "hint": "Reject it, and say why.",
+   "taps": [
+    {
+     "area": "reject",
+     "x": 851,
+     "y": 469,
+     "w": 79,
+     "h": 42,
+     "to": "learned_reject_02"
+    }
+   ]
+  },
+  "learned_reject_02": {
+   "image": "learned_reject_02.webp",
+   "hint": "Decided. The limit stays at 20.",
+   "taps": [
+    {
+     "area": "result",
+     "x": 92,
+     "y": 451,
+     "w": 1144,
+     "h": 101,
+     "to": "learned_reject_03"
+    }
+   ]
+  }
+ }
+}
