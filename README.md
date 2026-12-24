@@ -41,6 +41,9 @@ python3 -m http.server 8123 --bind 127.0.0.1 --directory build/web
 Then open http://127.0.0.1:8123. Opening `index.html` as a file won't work.
 After a new build, reload with Ctrl+Shift+R.
 
+Every push to `main` is tested, built and published to GitHub Pages by
+`.github/workflows/pages.yml`: https://egov-skb.github.io/fieldwatch-game/
+
 `web/flutter_bootstrap.js` keeps the WebAssembly renderer on one thread. With
 several, the scene effects sometimes crashed it at the start and the page
 stayed blank.
@@ -55,7 +58,7 @@ stayed blank.
 | Pick a character | 1 to 5, or 6 for the full story; arrows with Enter; Esc for the title | Tap a card or button |
 | Choose | The number shown, or up and down with Enter | Tap the choice |
 | Use the phone | Enter for the marked box; 1 or 2 where you decide | Tap the marked box |
-| Skip registering a new family | S | Tap Skip registration |
+| Skip a walk, form-filling, or a person in the full story | S | Tap the Skip button |
 | Decide on a flag | F | Tap Decide |
 | Keep looking | Esc | Tap Keep looking |
 | Music on or off | N | Tap the note |
@@ -73,6 +76,10 @@ for Samuel's two decisions, 5 for each of Aisha's three flags (one a clue, one
 for the right decision, one for the fitting reason or action), and 4 for
 Meera's: a reported flag can only be read, so there is no decision on it. A lucky guess
 earns 2 of the 5, so looking pays more than guessing.
+
+Skips never cost points and never pass over a choice, a clue or a result. A
+person skipped in the full story is not scored: their work is filled in, done
+well, and the most there is to get goes down with them.
 
 A part played alone counts only its own points: villager 1, field worker 3,
 Aisha 15, Meera 4, Samuel 2. What the people before them would have done is
