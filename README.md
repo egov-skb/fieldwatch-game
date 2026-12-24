@@ -59,6 +59,7 @@ stayed blank.
 | Choose | The number shown, or up and down with Enter | Tap the choice |
 | Use the phone | Enter for the marked box; 1 or 2 where you decide | Tap the marked box |
 | Skip a walk, form-filling, or a person in the full story | S | Tap the Skip button |
+| Leave for the characters | C, then C again | Tap Characters, twice |
 | Decide on a flag | F | Tap Decide |
 | Keep looking | Esc | Tap Keep looking |
 | Music on or off | N | Tap the note |

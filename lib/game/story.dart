@@ -57,7 +57,7 @@ class PhoneView extends View {
     this.step, {
     this.pressed,
     this.isLast = false,
-    this.canSkip = false,
+    this.skip,
     this.closing = false,
   });
 
@@ -67,8 +67,8 @@ class PhoneView extends View {
   /// The tap area being pressed, for a moment.
   final int? pressed;
 
-  /// Whether the player can skip the rest of the registration.
-  final bool canSkip;
+  /// The way past the steps without a decision, where there is one.
+  final PhoneSkip? skip;
 
   /// Whether the phone goes away after this screen.
   final bool isLast;
@@ -86,6 +86,9 @@ class ExploreView extends View {
     required this.total,
     this.canDecide = false,
   });
+
+  /// Whether there is a place left to walk to.
+  bool get canSkipWalk => done < total;
 
   final String goal;
   final int done;
@@ -109,6 +112,7 @@ class DashboardView extends View {
     this.title,
     this.step, {
     this.points,
+    this.skip,
     this.pressed,
     this.closing = false,
   });
@@ -118,6 +122,9 @@ class DashboardView extends View {
 
   /// What the flag earned, once it is settled.
   final String? points;
+
+  /// The way past the steps that only save, where there is one.
+  final PhoneSkip? skip;
 
   /// The tap area being pressed, for a moment.
   final int? pressed;
@@ -144,6 +151,11 @@ class EndingView extends View {
 
   static const another = 0;
   static const title = 1;
+}
+
+/// The player left the game for the characters.
+class _Left implements Exception {
+  const _Left();
 }
 
 /// The game from title to score, written as it is played: say this, walk
@@ -185,13 +197,61 @@ class Story extends ChangeNotifier {
   }
 
   /// Waits for [answer].
-  Future<int> _wait() => (_waiting = Completer<int>()).future;
+  Future<int> _wait() => _orLeft((_waiting = Completer<int>()).future);
+
+  // ── Leaving for the characters ────────────────────────────────────────
+
+  /// Fails when the player leaves the game, which ends the script wherever
+  /// it is waiting.
+  Completer<Never> _left = _newLeft();
+  static Completer<Never> _newLeft() => Completer<Never>()..future.ignore();
+
+  /// [something], unless the player leaves first. Every wait of the script
+  /// goes through here.
+  Future<T> _orLeft<T>(Future<T> something) =>
+      Future.any([something, _left.future]);
+
+  Future<void> _pause(Duration time) => _orLeft(Future<void>.delayed(time));
+
+  /// Whether the player is asked if they really want to leave.
+  bool _asking = false;
+  bool get asking => _asking;
+
+  /// Whether there is a game to leave. The score of a single part has its own
+  /// way to the characters.
+  bool get canLeave => switch (_view) {
+    TitleView() || CharacterView() => false,
+    EndingView() => _session.part == null,
+    _ => true,
+  };
+
+  /// Asks first, or leaves at once when the game is over anyway.
+  void askToLeave() {
+    if (!canLeave || _asking) return;
+    if (_view is EndingView) return leave();
+    stage.sound(Sound.tap);
+    _asking = true;
+    notifyListeners();
+  }
+
+  void stay() {
+    _asking = false;
+    notifyListeners();
+  }
+
+  void leave() {
+    if (!canLeave || _left.isCompleted) return;
+    stage.sound(Sound.tap);
+    _asking = false;
+    _left.completeError(const _Left());
+    notifyListeners();
+  }
 
   /// The player's answer to what is on screen: an option's index, -1 for
   /// back, or 0 to go on. Ignored while a scene changes.
   void answer(int index) {
     final waiting = _waiting;
-    if (waiting == null || waiting.isCompleted || _dark) return;
+    if (waiting == null || waiting.isCompleted || _dark || _asking) return;
     if (_view is EndingView && _shownFor.elapsed < _endingStays) return;
     stage.sound(Sound.tap);
     _waiting = null;
@@ -242,12 +302,48 @@ class Story extends ChangeNotifier {
   Completer<int>? _skipping;
   static const _skipped = -2;
 
-  /// Fills in the rest of the family's registration on the phone.
+  /// The mouse is over an option, or has left it when [over] is false. The
+  /// full story is marked again then, as it is at the start.
+  void point(int index, {bool over = true}) {
+    if (_view is! CharacterView || (!over && _cursor != index)) return;
+    final next = over ? index : CharacterView.fullStory;
+    if (_cursor == next) return;
+    _cursor = next;
+    notifyListeners();
+  }
+
+  /// Passes over what is on screen, where that is offered: a walk, steps with
+  /// no decision on the phone or the dashboard, or a person's whole part.
   void skip() {
-    final skipping = _skipping;
-    if (skipping == null || skipping.isCompleted) return;
-    stage.sound(Sound.tap);
-    skipping.complete(_skipped);
+    switch (_view) {
+      case ExploreView(canSkipWalk: true):
+        if (!_dark) stage.skipWalk();
+      case RoleView(:final role) when _session.canSkip(role):
+        answer(_skipped);
+      case PhoneView() || DashboardView():
+        final skipping = _skipping;
+        if (skipping == null || skipping.isCompleted) return;
+        stage.sound(Sound.tap);
+        skipping.complete(_skipped);
+      default:
+        break;
+    }
+  }
+
+  /// The tap on [step], 0 once its time is over, or [_skipped].
+  Future<int> _tapOn(PhoneStep step, PhoneSkip? skip) async {
+    final skipping = skip == null ? null : _skipping = Completer<int>();
+    final tapped = Future.any([
+      if (step.autoMs case final ms?)
+        Future.delayed(Duration(milliseconds: ms), () => 0)
+      else
+        _wait(),
+      ?skipping?.future,
+    ]);
+    final pick = await _orLeft(tapped);
+    _skipping = null;
+    _waiting = null;
+    return pick;
   }
 
   void decide() {
@@ -324,14 +420,13 @@ class Story extends ChangeNotifier {
     while (!_disposed) {
       final step = phone.steps[id]!;
       // The picture first, so that a step never flickers.
-      await PhoneImages.ready(step.image);
+      await _orLeft(PhoneImages.ready(step.image));
       if (_disposed) return;
       phone.imagesFrom(id).forEach(PhoneImages.ready);
       // The screens after a visit is recorded only lead back to the menu.
       final isLast = step.isEnd || recorded;
-      final toSkip = phone.registration[id];
-      final canSkip = toSkip != null;
-      _set(PhoneView(title, step, isLast: isLast, canSkip: canSkip));
+      final skip = isLast ? null : phone.skipFrom(id);
+      _set(PhoneView(title, step, isLast: isLast, skip: skip));
       if (isLast) {
         await Future.any([
           _wait(),
@@ -339,29 +434,21 @@ class Story extends ChangeNotifier {
         ]);
         _waiting = null;
         _set(PhoneView(title, step, isLast: true, closing: true));
-        await Future<void>.delayed(phoneSlide);
+        await _pause(phoneSlide);
         return;
       }
-      final skipping = canSkip ? _skipping = Completer<int>() : null;
-      final pick = await Future.any([
-        if (step.autoMs case final ms?)
-          Future.delayed(Duration(milliseconds: ms), () => 0)
-        else
-          _wait(),
-        ?skipping?.future,
-      ]);
-      _skipping = null;
-      _waiting = null;
+      final pick = await _tapOn(step, skip);
       if (_disposed) return;
       if (pick == _skipped) {
-        toSkip!.forEach(_session.addRecord);
+        skip!.records.forEach(_session.addRecord);
+        recorded = skip.records.any((r) => r.isVisit);
         stage.sound(Sound.clue);
-        id = PhoneFlow.registered;
+        id = skip.to;
         continue;
       }
       if (step.autoMs == null) {
-        _set(PhoneView(title, step, pressed: pick, canSkip: canSkip));
-        await Future<void>.delayed(const Duration(milliseconds: 90));
+        _set(PhoneView(title, step, pressed: pick, skip: skip));
+        await _pause(const Duration(milliseconds: 90));
       }
       final tap = step.taps[pick];
       if (tap.record case final record?) {
@@ -384,26 +471,31 @@ class Story extends ChangeNotifier {
     var id = start;
     while (true) {
       final step = dashboard.steps[id]!;
-      await PhoneImages.ready(step.image);
+      await _orLeft(PhoneImages.ready(step.image));
       if (_disposed) return '';
       dashboard.imagesFrom(id).forEach(PhoneImages.ready);
+      final skip = dashboard.skipFrom(id);
       DashboardView view({int? pressed, bool closing = false}) => DashboardView(
         title ?? name,
         step,
         points: points,
+        skip: skip,
         pressed: pressed,
         closing: closing,
       );
       _set(view());
-      var pick = 0;
-      if (step.autoMs case final ms?) {
-        await Future<void>.delayed(Duration(milliseconds: ms));
-      } else {
-        pick = await _wait();
-        _set(view(pressed: pick), cursor: pick);
-        await Future<void>.delayed(const Duration(milliseconds: 90));
-      }
+      final pick = await _tapOn(step, skip);
       if (_disposed) return '';
+      if (pick == _skipped) {
+        stage.sound(Sound.clue);
+        id = skip!.to;
+        continue;
+      }
+      if (step.autoMs == null) {
+        _set(view(pressed: pick), cursor: pick);
+        await _pause(const Duration(milliseconds: 90));
+        if (_disposed) return '';
+      }
       final tap = step.taps[pick];
       id = tap.to;
       if (dashboard.steps.containsKey(id)) {
@@ -412,7 +504,7 @@ class Story extends ChangeNotifier {
       }
       if (!stay) {
         _set(view(closing: true));
-        await Future<void>.delayed(phoneSlide);
+        await _pause(phoneSlide);
       }
       return tap.area;
     }
@@ -432,14 +524,21 @@ class Story extends ChangeNotifier {
       if (pick < 0) continue;
       final part = pick == CharacterView.fullStory ? null : Role.values[pick];
       _session = GameSession.startingAt(part, phone);
-      if (part == null) await _welcome();
-      for (final role in Role.values) {
-        if (_session.plays(role)) await _play(role);
-        if (_disposed) return;
+      try {
+        if (part == null) await _welcome();
+        for (final role in Role.values) {
+          if (_session.plays(role)) await _play(role);
+          if (_disposed) return;
+        }
+        _set(const EndingView());
+        final next = await _wait();
+        fromTitle = part == null || next == EndingView.title;
+      } on _Left {
+        stage.leave(); // someone may have been walking
+        _waiting = _skipping = null;
+        _left = _newLeft();
+        fromTitle = false;
       }
-      _set(const EndingView());
-      final next = await _wait();
-      fromTitle = part == null || next == EndingView.title;
     }
   }
 
@@ -482,24 +581,27 @@ class Story extends ChangeNotifier {
     ], mood: TickMood.wave);
   }
 
-  /// Shows [role]'s card over [scene].
-  Future<void> _become(Role role, void Function() scene) async {
+  /// Shows [role]'s card over [scene]. False when the player passes over them.
+  Future<bool> _become(Role role, void Function() scene) async {
     await _change(() {
       scene();
       _set(RoleView(role));
     });
-    await _wait();
+    if (await _wait() != _skipped) return true;
+    _session.skip(role, phone);
+    return false;
   }
 
   Future<void> _villager() async {
-    await _become(Role.villager, () {
+    final plays = await _become(Role.villager, () {
       stage
         ..show('village_day')
         ..addPlayer('caregiver', 170)
         ..setHotspots([Hotspot(id: 0, x: 73, label: 'Go home')]);
     });
+    if (!plays) return;
     _set(const ExploreView(goal: 'Villager: go home', done: 0, total: 1));
-    while (await stage.explore() == null) {
+    while (await _orLeft(stage.explore()) == null) {
       if (_disposed) return;
     }
     stage.sound(Sound.clue);
@@ -530,11 +632,12 @@ class Story extends ChangeNotifier {
   }
 
   Future<void> _morningRound() async {
-    await _become(Role.worker, () {
+    final plays = await _become(Role.worker, () {
       stage
         ..show('village_day')
         ..add('worker', 24);
     });
+    if (!plays) return;
     var x = 24.0;
     // One home at a time: the phone's clock moves on with each.
     for (final visit in _session.visits) {
@@ -616,7 +719,7 @@ class Story extends ChangeNotifier {
           total: _session.visits.length,
         ),
       );
-      final spot = await stage.explore();
+      final spot = await _orLeft(stage.explore());
       if (spot == null) continue;
       if (homes[spot.id] == visit) return;
       await _say(const [
@@ -654,12 +757,13 @@ class Story extends ChangeNotifier {
   }
 
   Future<void> _desk() async {
-    await _become(Role.aisha, () {
+    final plays = await _become(Role.aisha, () {
       stage
         ..show('supervisor_office')
         ..add('tick', 76)
         ..add('aisha', 133);
     });
+    if (!plays) return;
     await _say(const [
       Line(
         'Tick',
@@ -684,12 +788,13 @@ class Story extends ChangeNotifier {
   /// One flag waited too long, so it was reported. It is read-only now: Meera
   /// finds out why and acts on the cause.
   Future<void> _district() async {
-    await _become(Role.meera, () {
+    final plays = await _become(Role.meera, () {
       stage
         ..show('supervisor_office')
         ..add('aisha', 90)
         ..add('meera', 145, faceLeft: true);
     });
+    if (!plays) return;
     for (final flag in _session.districtCases) {
       await _change(() {
         stage.show('dashboard_screen');
@@ -702,7 +807,7 @@ class Story extends ChangeNotifier {
   }
 
   Future<void> _campaign() async {
-    await _become(Role.samuel, () {
+    final plays = await _become(Role.samuel, () {
       stage
         ..show('control_room')
         ..add('meera', 235, faceLeft: true)
@@ -710,10 +815,11 @@ class Story extends ChangeNotifier {
         ..addPlayer('samuel', 60)
         ..setHotspots([Hotspot(id: 0, x: 160, label: 'Look at the week')]);
     });
+    if (!plays) return;
     _set(
       const ExploreView(goal: 'Samuel: look at the week', done: 0, total: 1),
     );
-    while (await stage.explore() == null) {
+    while (await _orLeft(stage.explore()) == null) {
       if (_disposed) return;
     }
     stage
@@ -827,7 +933,7 @@ class Story extends ChangeNotifier {
           canDecide: true,
         ),
       );
-      final spot = await stage.explore();
+      final spot = await _orLeft(stage.explore());
       if (_disposed) return (Decision.followUp, flag.followUps.first);
       if (spot != null) {
         if (!seen.contains(spot.id)) stage.sound(Sound.clue);

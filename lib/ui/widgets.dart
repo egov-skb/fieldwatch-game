@@ -156,12 +156,14 @@ class SheetFrame extends StatelessWidget {
     super.key,
     required this.sheet,
     this.row = 0,
+    this.column = 0,
     this.face = false,
     this.scale = 2,
   });
 
   final String sheet;
   final int row;
+  final int column;
   final bool face;
   final double scale;
 
@@ -169,8 +171,8 @@ class SheetFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     // The whole 48x56 frame, or the 32x32 around the head.
     final window = face
-        ? Rect.fromLTWH(8, row * 56 + 2, 32, 32)
-        : Rect.fromLTWH(0, row * 56, 48, 56);
+        ? Rect.fromLTWH(column * 48 + 8, row * 56 + 2, 32, 32)
+        : Rect.fromLTWH(column * 48, row * 56, 48, 56);
     final columns = sheet == 'flag' ? 4 : 6;
     return ExcludeSemantics(
       child: SizedBox(
@@ -197,6 +199,88 @@ class SheetFrame extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Someone walking on the spot, from their sheet's last row.
+class WalkingFrame extends StatefulWidget {
+  const WalkingFrame({super.key, required this.sheet});
+
+  final String sheet;
+
+  @override
+  State<WalkingFrame> createState() => _WalkingFrameState();
+}
+
+class _WalkingFrameState extends State<WalkingFrame>
+    with SingleTickerProviderStateMixin {
+  static const _frames = 6;
+  late final AnimationController _step = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 110 * _frames),
+  )..repeat();
+
+  @override
+  void dispose() {
+    _step.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _step,
+    builder: (context, _) => SheetFrame(
+      sheet: widget.sheet,
+      row: 3,
+      column: (_step.value * _frames).floor() % _frames,
+    ),
+  );
+}
+
+/// Rises a little under the mouse, or when [up]. The place that feels the
+/// mouse stays where it is, so that it never flickers at the edge.
+class HoverLift extends StatefulWidget {
+  const HoverLift({
+    super.key,
+    required this.child,
+    this.up = false,
+    this.still = false,
+    this.onHover,
+  });
+
+  final Widget child;
+  final bool up;
+
+  /// Without the movement.
+  final bool still;
+  final ValueChanged<bool>? onHover;
+
+  @override
+  State<HoverLift> createState() => _HoverLiftState();
+}
+
+class _HoverLiftState extends State<HoverLift> {
+  bool _over = false;
+
+  void _hover(bool over) {
+    setState(() => _over = over);
+    widget.onHover?.call(over);
+  }
+
+  @override
+  Widget build(BuildContext context) => MouseRegion(
+    onEnter: (_) => _hover(true),
+    onExit: (_) => _hover(false),
+    child: AnimatedContainer(
+      duration: const Duration(milliseconds: 110),
+      curve: Curves.easeOut,
+      transform: Matrix4.translationValues(
+        0,
+        (_over || widget.up) && !widget.still ? -4 : 0,
+        0,
+      ),
+      child: widget.child,
+    ),
+  );
 }
 
 /// A status, always in words, with a tick once it is settled and a lock once

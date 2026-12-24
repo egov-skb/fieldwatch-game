@@ -294,6 +294,17 @@ class Stage {
     walker.targetX = todo.first.x;
   }
 
+  /// Puts the walker at the closest place not used yet, and uses it.
+  void skipWalk() {
+    final walker = _walker;
+    if (walker == null || _exploringFor.elapsed < _settle) return;
+    walkToNext();
+    final target = _headingFor;
+    if (_exploring == null || target == null) return;
+    walker.x = target.x;
+    _finish(target);
+  }
+
   void _arrived() {
     final hotspot = _headingFor;
     if (hotspot != null) _finish(hotspot);

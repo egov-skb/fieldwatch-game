@@ -24,24 +24,56 @@ class GameSession {
   factory GameSession.startingAt(Role? part, PhoneFlow phone) {
     final session = GameSession(part: part);
     if (part == null) return session;
-    if (part.index > Role.worker.index) {
-      for (final v in session.visits) {
-        session.addRecord(phone.visitRecord(v.household, v.rightStatus));
-      }
-    }
-    if (part.index > Role.aisha.index) {
-      session.deskCases.forEach(session._settleFitting);
-    }
-    if (part.index > Role.meera.index) {
-      session.districtCases.forEach(session._settleFitting);
+    for (final role in Role.values.take(part.index)) {
+      session._fillIn(role, phone);
     }
     return session;
+  }
+
+  /// Does [role]'s work for them, and does it well.
+  void _fillIn(Role role, PhoneFlow phone) {
+    switch (role) {
+      case Role.worker:
+        for (final v in visits) {
+          addRecord(phone.visitRecord(v.household, v.rightStatus));
+        }
+      case Role.aisha:
+        deskCases.forEach(_settleFitting);
+      case Role.meera:
+        districtCases.forEach(_settleFitting);
+      case Role.villager || Role.samuel:
+        break; // nobody after them needs their answers
+    }
   }
 
   /// The only part played, or null for the full story.
   final Role? part;
 
-  bool plays(Role role) => part == null || part == role;
+  bool plays(Role role) =>
+      (part == null || part == role) && !_skipped.contains(role);
+
+  final Set<Role> _skipped = {};
+
+  /// The people passed over in the full story, in its order.
+  List<Role> get skipped => [
+    for (final role in Role.values)
+      if (_skipped.contains(role)) role,
+  ];
+
+  /// Whether [role] can be passed over: only in the full story, and never
+  /// everyone.
+  bool canSkip(Role role) =>
+      part == null &&
+      plays(role) &&
+      (role != Role.values.last || _skipped.length < Role.values.length - 1);
+
+  /// Passes over [role] before their part starts. Their work is done for
+  /// them, and counts neither in the score nor in the most there is to get.
+  void skip(Role role, PhoneFlow phone) {
+    if (!canSkip(role)) throw StateError('${role.name} cannot be skipped');
+    _skipped.add(role);
+    _fillIn(role, phone);
+  }
 
   final List<FlagCase> cases;
   final List<HomeVisit> visits;
@@ -239,7 +271,7 @@ class GameSession {
       flag.clues.length + (flag.forMeera ? 1 : 2);
 
   /// The flags the player checks in this game.
-  late final List<FlagCase> playedCases = [
+  List<FlagCase> get playedCases => [
     if (plays(Role.aisha)) ...deskCases,
     if (plays(Role.meera)) ...districtCases,
   ];

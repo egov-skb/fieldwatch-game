@@ -8,6 +8,7 @@ import 'package:just_game_engine/just_game_engine.dart';
 
 import '../logic/phone.dart';
 import '../ui/dashboard_overlay.dart';
+import '../ui/leave_overlay.dart';
 import '../ui/phone_overlay.dart';
 import '../ui/views.dart';
 import 'game_boot.dart';
@@ -145,6 +146,23 @@ class _GameAppState extends State<GameApp> with SingleTickerProviderStateMixin {
       stage.fx.toggle();
       return false;
     }
+    if (story.asking) {
+      if (key == LogicalKeyboardKey.keyC) {
+        story.leave();
+      } else if (_confirm.contains(key) || key == LogicalKeyboardKey.escape) {
+        story.stay();
+      }
+      return false;
+    }
+    if (key == LogicalKeyboardKey.keyC) {
+      story.askToLeave();
+      return false;
+    }
+    // Not where S moves between options.
+    if (key == LogicalKeyboardKey.keyS &&
+        (story.view is! DashboardView || story.optionCount < 2)) {
+      story.skip();
+    }
     switch (story.view) {
       case ExploreView():
         if (_confirm.contains(key)) stage.use();
@@ -192,7 +210,6 @@ class _GameAppState extends State<GameApp> with SingleTickerProviderStateMixin {
             story.moveCursor(-1);
           }
         }
-        if (key == LogicalKeyboardKey.keyS) story.skip();
         if (_confirm.contains(key)) story.answer(story.cursor);
       case EmptyView():
         break;
@@ -284,6 +301,7 @@ class _GameAppState extends State<GameApp> with SingleTickerProviderStateMixin {
               for (final overlay in [
                 PhoneOverlay(story: story, canvas: canvas),
                 DashboardOverlay(story: story),
+                LeaveOverlay(story: story),
               ])
                 Positioned.fill(
                   child: ExcludeFocus(

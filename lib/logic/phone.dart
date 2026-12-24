@@ -110,6 +110,19 @@ class PhoneChapter {
   final String start;
 }
 
+/// A way past steps that ask for no decision.
+class PhoneSkip {
+  const PhoneSkip(this.label, this.to, this.records);
+
+  final String label;
+
+  /// The step it leads to.
+  final String to;
+
+  /// What the steps passed over would have recorded.
+  final List<PhoneRecord> records;
+}
+
 class PhoneFlow {
   PhoneFlow.fromJson(Map<String, dynamic> json, String folder)
     : width = ((json['size'] as List)[0] as num).toDouble(),
@@ -167,6 +180,38 @@ class PhoneFlow {
     }
     return left;
   }();
+
+  /// The way past the steps from [id] on, or null where it would save less
+  /// than two of them. It stops at the next decision and at the result, so
+  /// neither is ever missed.
+  PhoneSkip? skipFrom(String id) {
+    if (registration[id] case final records?) {
+      return PhoneSkip('Skip registration', registered, records);
+    }
+    final records = <PhoneRecord>[];
+    var at = id;
+    for (var passed = 0; ; passed++) {
+      final step = steps[at]!;
+      // The end of a sync: what it shows is the point of it.
+      if (step.isEnd) return null;
+      final recorded = records.any((r) => r.isVisit);
+      final last = step.taps.every((tap) => !steps.containsKey(tap.to));
+      if (step.isChoice || recorded || last) {
+        if (passed < 2) return null;
+        final label = step.isChoice
+            ? 'Skip to the choice'
+            : recorded
+            ? 'Skip the form'
+            : 'Skip to the result';
+        return PhoneSkip(label, at, records);
+      }
+      // Registering has its own way past, once the search finds nobody.
+      if (at != id && registration.containsKey(at)) return null;
+      final tap = step.taps.single;
+      records.addAll([?tap.record]);
+      at = tap.to;
+    }
+  }
 
   /// The images of the next [depth] steps from [id], on every branch.
   Set<String> imagesFrom(String id, {int depth = 3}) {

@@ -34,7 +34,11 @@ class GameInterface extends StatelessWidget {
           ),
           switch (story.view) {
             TitleView() => _Title(story),
-            CharacterView() => _Characters(story),
+            CharacterView() => ValueListenableBuilder(
+              valueListenable: stage.fx.enabled,
+              builder: (context, on, _) =>
+                  _Characters(story, still: stage.fx.still || !on),
+            ),
             RoleView(:final role) => _RoleCard(story, role),
             TalkView(:final line, :final good, :final visit, :final mood) =>
               _Talk(story, line, good, visit, mood),
@@ -46,7 +50,27 @@ class GameInterface extends StatelessWidget {
             FindingView(:final flag) => _Finding(story, flag),
             EndingView() => _Ending(story),
           },
-          Positioned(right: 8, bottom: 8, child: _Switches(stage)),
+          Positioned(
+            right: 8,
+            bottom: 8,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                // The phone and the dashboard have their own.
+                if (story.canLeave &&
+                    story.view is! PhoneView &&
+                    story.view is! DashboardView) ...[
+                  PixelButton(
+                    label: 'Characters',
+                    hint: 'C',
+                    onTap: story.askToLeave,
+                  ),
+                  const SizedBox(width: 10),
+                ],
+                _Switches(stage),
+              ],
+            ),
+          ),
         ],
       ),
     ),
@@ -221,9 +245,12 @@ class _Title extends StatelessWidget {
 
 /// The five people side by side, and the full story under them.
 class _Characters extends StatelessWidget {
-  const _Characters(this.story);
+  const _Characters(this.story, {required this.still});
 
   final Story story;
+
+  /// Without movement.
+  final bool still;
 
   @override
   Widget build(BuildContext context) => ColoredBox(
@@ -239,10 +266,13 @@ class _Characters extends StatelessWidget {
               children: [
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: PixelButton(
-                    label: 'Back',
-                    hint: 'Esc',
-                    onTap: story.goBack,
+                  child: HoverLift(
+                    still: still,
+                    child: PixelButton(
+                      label: 'Back',
+                      hint: 'Esc',
+                      onTap: story.goBack,
+                    ),
                   ),
                 ),
                 Text(
@@ -261,6 +291,8 @@ class _Characters extends StatelessWidget {
                   child: _CharacterCard(
                     role: role,
                     selected: story.cursor == role.index,
+                    still: still,
+                    onHover: (over) => story.point(role.index, over: over),
                     onTap: () => story.chooseOption(role.index),
                   ),
                 ),
@@ -268,11 +300,15 @@ class _Characters extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          PixelButton(
-            label: 'Play the full story',
-            hint: '${CharacterView.fullStory + 1}',
-            selected: story.cursor == CharacterView.fullStory,
-            onTap: () => story.chooseOption(CharacterView.fullStory),
+          HoverLift(
+            still: still,
+            onHover: (_) => story.point(CharacterView.fullStory),
+            child: PixelButton(
+              label: 'Play the full story',
+              hint: '${CharacterView.fullStory + 1}',
+              selected: story.cursor == CharacterView.fullStory,
+              onTap: () => story.chooseOption(CharacterView.fullStory),
+            ),
           ),
           const SizedBox(height: 8),
           Text(
@@ -289,12 +325,18 @@ class _CharacterCard extends StatelessWidget {
   const _CharacterCard({
     required this.role,
     required this.selected,
+    required this.still,
+    required this.onHover,
     required this.onTap,
   });
 
   final Role role;
 
-  /// Where the keyboard is: marked with an arrow as well as a colour.
+  /// Without movement.
+  final bool still;
+  final ValueChanged<bool> onHover;
+
+  /// Where the keyboard or the mouse is: marked with an arrow as well as a colour.
   final bool selected;
   final VoidCallback onTap;
 
@@ -302,48 +344,56 @@ class _CharacterCard extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     button: true,
     selected: selected,
-    child: MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: PixelPanel(
-          color: selected ? const Color(0xFFFFE9DD) : Palette.paper,
-          border: selected ? const Color(0xFFC84C0E) : Palette.ink,
-          padding: const EdgeInsets.all(6),
-          child: Column(
-            children: [
-              SizedBox(
-                height: 22,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    KeyCap('${role.index + 1}'),
-                    if (selected)
-                      Container(
-                        color: const Color(0xFFC84C0E),
-                        child: const Icon(
-                          Icons.arrow_downward,
-                          size: 20,
-                          color: Palette.paper,
+    child: HoverLift(
+      up: selected,
+      still: still,
+      onHover: onHover,
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: PixelPanel(
+            color: selected ? const Color(0xFFFFE9DD) : Palette.paper,
+            border: selected ? const Color(0xFFC84C0E) : Palette.ink,
+            padding: const EdgeInsets.all(6),
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 22,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      KeyCap('${role.index + 1}'),
+                      if (selected)
+                        Container(
+                          color: const Color(0xFFC84C0E),
+                          child: const Icon(
+                            Icons.arrow_downward,
+                            size: 20,
+                            color: Palette.paper,
+                          ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              SheetFrame(sheet: role.sheet),
-              const SizedBox(height: 4),
-              Text(role.who, style: pixelStyle(12)),
-              const SizedBox(height: 2),
-              SizedBox(
-                height: 38,
-                child: Text(
-                  role.job,
-                  textAlign: TextAlign.center,
-                  style: bodyStyle(size: 14),
+                if (selected && !still)
+                  WalkingFrame(sheet: role.sheet)
+                else
+                  SheetFrame(sheet: role.sheet),
+                const SizedBox(height: 4),
+                Text(role.who, style: pixelStyle(12)),
+                const SizedBox(height: 2),
+                SizedBox(
+                  height: 38,
+                  child: Text(
+                    role.job,
+                    textAlign: TextAlign.center,
+                    style: bodyStyle(size: 14),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -394,10 +444,22 @@ class _RoleCard extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(role.goal, style: bodyStyle(color: Palette.paper)),
                     const SizedBox(height: 10),
-                    PixelButton(
-                      label: 'Go',
-                      hint: 'Enter',
-                      onTap: () => story.answer(0),
+                    Row(
+                      children: [
+                        PixelButton(
+                          label: 'Go',
+                          hint: 'Enter',
+                          onTap: () => story.answer(0),
+                        ),
+                        if (story.session.canSkip(role)) ...[
+                          const SizedBox(width: 12),
+                          PixelButton(
+                            label: 'Skip this part',
+                            hint: 'S',
+                            onTap: story.skip,
+                          ),
+                        ],
+                      ],
                     ),
                   ],
                 ),
@@ -585,6 +647,16 @@ class _Explore extends StatelessWidget {
             hint: 'F',
             selected: view.done == view.total,
             onTap: story.decide,
+          ),
+        ),
+      if (view.canSkipWalk)
+        Positioned(
+          left: 12,
+          bottom: 8,
+          child: PixelButton(
+            label: 'Skip the walk',
+            hint: 'S',
+            onTap: story.skip,
           ),
         ),
       Positioned.fill(
@@ -799,10 +871,21 @@ class _Ending extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          part == null ? s.rank.title : '${part.who}: done',
+                          part != null
+                              ? '${part.who}: done'
+                              : s.playedCases.isEmpty
+                              ? 'The end'
+                              : s.rank.title,
                           style: pixelStyle(24, color: Palette.teal),
                         ),
-                        Text(part?.outro ?? s.rank.note, style: bodyStyle()),
+                        Text(
+                          part?.outro ??
+                              (s.playedCases.isEmpty
+                                  ? 'You skipped the flags. Play Aisha or '
+                                        'Meera to check some.'
+                                  : s.rank.note),
+                          style: bodyStyle(),
+                        ),
                       ],
                     ),
                   ),
@@ -835,6 +918,12 @@ class _Ending extends StatelessWidget {
                   'Samuel',
                   '${s.planPoints}/${GameSession.maxPlanPoints}',
                   detail: s.planAnswer?.label,
+                ),
+              if (s.skipped.isNotEmpty)
+                _line(
+                  'Skipped, not scored',
+                  '',
+                  detail: s.skipped.map((r) => r.who).join(', '),
                 ),
               const SizedBox(height: 4),
               Row(

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../game/phone_images.dart';
 import '../game/story.dart';
 import '../logic/phone.dart';
+import 'leave_overlay.dart';
 import 'tap_pulse.dart';
 import 'widgets.dart';
 
@@ -246,6 +247,14 @@ class _Hint extends StatelessWidget {
         style: bodyStyle(size: 15 * unit, color: Palette.grey),
       ),
     ];
+    final skip = switch (view.skip) {
+      final skip? when !view.closing => PixelButton(
+        label: skip.label,
+        hint: 'S',
+        onTap: story.skip,
+      ),
+      _ => null,
+    };
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14 * unit),
       decoration: BoxDecoration(
@@ -259,18 +268,31 @@ class _Hint extends StatelessWidget {
               children: [
                 words,
                 SizedBox(height: 4 * unit),
-                ...side,
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: side,
+                      ),
+                    ),
+                    ?skip,
+                    CharactersIcon(story: story),
+                  ],
+                ),
               ],
             )
           : Row(
               children: [
                 Expanded(child: words),
+                if (skip != null) ...[SizedBox(width: 12 * unit), skip],
                 SizedBox(width: 12 * unit),
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: side,
                 ),
+                CharactersIcon(story: story),
               ],
             ),
     );

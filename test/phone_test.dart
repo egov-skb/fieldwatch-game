@@ -124,4 +124,35 @@ void main() {
       'member',
     ]);
   });
+
+  final dashboard = PhoneFlow.parse(
+    File('${PhoneFlow.dashboardFolder}/flow.json').readAsStringSync(),
+    folder: PhoneFlow.dashboardFolder,
+  );
+  for (final (name, all) in [('phone', flow), ('dashboard', dashboard)]) {
+    test('no skip on the $name passes a choice or loses a record', () {
+      var skips = 0;
+      for (final id in all.steps.keys) {
+        final skip = all.skipFrom(id);
+        if (skip == null) continue;
+        skips++;
+        final records = <PhoneRecord>[];
+        for (var at = id; at != skip.to;) {
+          final step = all.steps[at]!;
+          expect(step.isChoice, isFalse, reason: '$id passes $at');
+          records.addAll([?step.taps.single.record]);
+          at = step.taps.single.to;
+        }
+        expect(skip.records, records, reason: id);
+        expect(all.steps, contains(skip.to));
+      }
+      expect(skips, greaterThan(0));
+    });
+  }
+
+  test('a sync is always seen', () {
+    for (final chapter in ['sync_fail', 'sync_ok']) {
+      expect(flow.skipFrom(flow.chapters[chapter]!.start), isNull);
+    }
+  });
 }

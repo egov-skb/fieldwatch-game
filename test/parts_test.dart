@@ -117,4 +117,36 @@ void main() {
       );
     });
   });
+
+  group('skipping a person in the full story', () {
+    for (final role in Role.values) {
+      test('${role.name} leaves the others as they were', () {
+        final s = start(null)..skip(role, phone);
+        expect(s.skipped, [role]);
+        expect(s.plays(role), isFalse);
+        expect(s.maxScore, 25 - start(role).maxScore);
+        expect(s.score, 0, reason: 'filled-in work earns nothing');
+        playWell(s);
+        expect(s.score, s.maxScore);
+        expect(s.roundDone, isTrue);
+        expect(s.deskDone, isTrue);
+        expect(() => s.skip(role, phone), throwsStateError);
+      });
+    }
+
+    test('someone is always left to play', () {
+      final s = start(null);
+      for (final role in Role.values.take(Role.values.length - 1)) {
+        s.skip(role, phone);
+      }
+      expect(s.canSkip(Role.values.last), isFalse);
+      expect(s.maxScore, greaterThan(0));
+    });
+
+    test('a part played alone has nobody to skip', () {
+      for (final role in Role.values) {
+        expect(Role.values.any(start(role).canSkip), isFalse);
+      }
+    });
+  });
 }
